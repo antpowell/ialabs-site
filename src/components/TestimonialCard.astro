@@ -1,0 +1,21 @@
+---
+interface Props {
+  name: string;
+  rating: string;
+  text: string;
+}
+
+const { name, rating, text } = Astro.props;
+
+const stars = Math.max(0, Math.min(5, Number.parseInt(rating, 10) || 0));
+---
+
+<figure class="testimonial">
+  <p class="stars" role="img" aria-label={`Rating: ${stars} out of 5`}>
+    {'★'.repeat(stars)}{'☆'.repeat(5 - stars)}
+  </p>
+  <blockquote class="testimonial-text">
+    <p>{text}</p>
+  </blockquote>
+  <figcaption class="testimonial-author">— {name}</figcaption>
+</figure>

@@ -1,0 +1,24 @@
+---
+// Buttondown embed (§11.2). Renders nothing until the owner creates the
+// account and sets PUBLIC_BUTTONDOWN_USER in the Pages project env (T6.5/T7).
+const user = import.meta.env.PUBLIC_BUTTONDOWN_USER;
+---
+
+{
+  user && (
+    <form
+      class="newsletter-form"
+      action={`https://buttondown.com/api/emails/embed-subscribe/${user}`}
+      method="post"
+      target="popupwindow"
+    >
+      <h3>Subscribe to newsletter</h3>
+      <label for="bd-email">Email</label>
+      <input id="bd-email" type="email" name="email" required />
+      <input type="hidden" name="tag" value="ialabs" />
+      <button class="btn" type="submit">
+        Subscribe
+      </button>
+    </form>
+  )
+}

@@ -1,0 +1,52 @@
+---
+// Carousel behavior contract (§6.3): horizontal scroll-snap track, prev/next
+// scroll by one slide width, controls disable at the ends, keyboard-operable,
+// slides lazy-loaded. The 16 slides come from gallery.yaml (§8.1 item 7).
+import { imageSet } from '../data/images';
+import { carouselSlides } from '../data/load';
+
+const slides = carouselSlides.map((slide) => ({
+  alt: slide.alt,
+  image: imageSet(slide.file, slide.dir),
+}));
+---
+
+<div class="carousel" data-carousel>
+  <div
+    class="carousel-track"
+    data-carousel-track
+    tabindex="0"
+    role="group"
+    aria-label="Photo slideshow — scroll horizontally, or use the previous and next buttons"
+  >
+    {
+      slides.map((slide) => (
+        <figure class="carousel-slide" data-carousel-slide>
+          <img
+            src={slide.image.src}
+            srcset={slide.image.srcset}
+            sizes="(min-width: 1024px) 720px, (min-width: 640px) 80vw, 90vw"
+            width={slide.image.width}
+            height={slide.image.height}
+            alt={slide.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      ))
+    }
+  </div>
+
+  <div class="carousel-controls">
+    <button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous slide">
+      <span aria-hidden="true">‹</span>
+    </button>
+    <button class="carousel-btn" type="button" data-carousel-next aria-label="Next slide">
+      <span aria-hidden="true">›</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  import '../scripts/carousel';
+</script>

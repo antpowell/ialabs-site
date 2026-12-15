@@ -1,0 +1,928 @@
+/* ==========================================================================
+   IA LABS — global.css (the only stylesheet, spec §5)
+   Tokens measured from the current site's Elementor kit.
+   ========================================================================== */
+
+:root {
+  --color-primary: #2ecc71;      /* brand green: decorative accent / on navy only */
+  --color-primary-dark: #27ae60; /* hover state */
+  --color-primary-action: #187a45;        /* buttons/links with white text: 5.4:1 contrast (AA pass) */
+  --color-primary-action-hover: #17753f;  /* hover for action buttons */
+  --color-navy: #1a2b3c;         /* dark sections, footer bg */
+  --color-ink: #11181f;          /* headings on dark alt, darkest bg */
+  --color-text: #333333;
+  --color-muted: #6b7280;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f7f9fa;
+  --font-body: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Albert Sans", system-ui, sans-serif;  /* weights 700–800 */
+  --space-section: clamp(3rem, 8vw, 6rem);
+  --max-width: 72rem;
+  --radius: 8px;
+  /* breakpoints: 640px / 768px / 1024px — mobile-first; state values where used (e.g. @media (min-width: 768px)) */
+}
+
+/* Self-hosted Albert Sans. Google Fonts ships Albert Sans as a single
+   variable woff2 covering all weights, so one @font-face serves 100–900
+   (deviation from §5's two-file note; see DECISIONS.md 2026-11-14). */
+@font-face {
+  font-family: "Albert Sans";
+  src: url("/assets/fonts/albert-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Reset / base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font: 1rem/1.65 var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-ink);
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--color-primary-action);
+}
+
+a:hover {
+  color: var(--color-primary-action-hover);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Layout utilities ---------- */
+
+.container {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.bg-alt {
+  background: var(--color-bg-alt);
+}
+
+.band-navy {
+  background: var(--color-navy);
+  color: #fff;
+}
+
+.band-navy h1,
+.band-navy h2,
+.band-navy h3 {
+  color: #fff;
+}
+
+/* ---------- Buttons (pill style, §5) ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary-action);
+  color: #fff;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--color-primary-action-hover);
+  color: #fff;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--color-primary-action);
+  color: var(--color-primary-action);
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background: var(--color-primary-action);
+  color: #fff;
+}
+
+/* On navy, the decorative brand green is permitted behind white text. */
+.band-navy .btn {
+  background: var(--color-primary);
+  color: var(--color-ink);
+}
+
+.band-navy .btn:hover,
+.band-navy .btn:focus-visible {
+  background: var(--color-primary-dark);
+  color: var(--color-ink);
+}
+
+/* ---------- Header (sticky, white, logo left / nav right) ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-bg);
+  border-bottom: 1px solid #e5e9ec;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.75rem;
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.125rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.site-logo img {
+  height: 40px;
+  width: auto; /* logo file is a wide lockup (2313×894) with the tagline inside the image */
+}
+
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d3d9de;
+  border-radius: var(--radius);
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.primary-nav {
+  margin-left: auto;
+}
+
+.primary-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.primary-nav a {
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  text-transform: uppercase;
+  padding-block: 0.25rem;
+  border-bottom: 2px solid transparent;
+}
+
+.primary-nav a:hover {
+  color: var(--color-primary-action);
+}
+
+.primary-nav a[aria-current="page"] {
+  color: var(--color-primary-action);
+  border-bottom-color: var(--color-primary-action);
+}
+
+.header-socials {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.header-socials a,
+.footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--color-muted);
+  transition: color 0.2s ease;
+}
+
+.header-socials a:hover {
+  color: var(--color-primary-action);
+}
+
+.header-socials svg,
+.footer-socials svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Mobile hamburger ≤ 768px */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .primary-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    background: var(--color-bg);
+    border-bottom: 1px solid #e5e9ec;
+    box-shadow: 0 8px 16px rgba(17, 24, 31, 0.08);
+  }
+
+  .primary-nav.open {
+    display: block;
+  }
+
+  .primary-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 1rem 1rem;
+  }
+
+  .primary-nav a {
+    display: block;
+    padding: 0.6rem 0;
+  }
+
+  .header-socials {
+    display: none;
+  }
+}
+
+/* ---------- Footer (navy, §6.2) ---------- */
+
+.site-footer {
+  background: var(--color-navy);
+  color: #cdd6de;
+  margin-top: var(--space-section);
+}
+
+.site-footer h2,
+.site-footer h3 {
+  color: #fff;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-block: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.footer-nav {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-nav a {
+  color: #cdd6de;
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--color-primary);
+}
+
+.footer-contact {
+  font-style: normal;
+}
+
+.footer-contact a {
+  color: #cdd6de;
+}
+
+.footer-contact a:hover {
+  color: var(--color-primary);
+}
+
+.footer-socials {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.footer-socials a {
+  color: #cdd6de;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-socials a:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.newsletter-form label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.newsletter-form input[type="email"] {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: inherit;
+}
+
+.footer-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-block: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #9fb0bd;
+}
+
+/* ---------- Hero (§8.1 item 1, §8.2 item 1) ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-navy);
+  background-image: var(--hero-image);
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  padding-block: var(--space-section);
+  text-align: center;
+}
+
+/* Navy overlay keeps the white copy at AA contrast over the photo. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(26, 43, 60, 0.74);
+}
+
+.hero h1,
+.hero h2 {
+  color: #fff;
+}
+
+.hero p {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.hero-logo {
+  display: block;
+  width: min(100%, 24rem);
+  height: auto;
+  margin: 1.5rem auto;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.hero-actions-start {
+  justify-content: flex-start;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Outline buttons sit on the navy hero / CTA bands. `background: transparent`
+   is required because `.band-navy .btn` sets a filled brand-green background
+   that would otherwise win on the secondary button (white on #2ecc71 fails AA). */
+.hero .btn-outline,
+.band-navy .btn-outline {
+  border-color: #fff;
+  background: transparent;
+  color: #fff;
+}
+
+.hero .btn-outline:hover,
+.hero .btn-outline:focus-visible,
+.band-navy .btn-outline:hover,
+.band-navy .btn-outline:focus-visible {
+  background: #fff;
+  color: var(--color-navy);
+}
+
+/* ---------- Shared section furniture ---------- */
+
+/* §5 allows #2ecc71 only as a decorative accent or on navy — never as text on
+   white. Accent headings therefore use the AA-passing action token. */
+.heading-accent {
+  color: var(--color-primary-action);
+}
+
+.lead {
+  font-size: 1.0625rem;
+}
+
+.sub {
+  font-size: 1.0625rem;
+  color: var(--color-muted);
+}
+
+.sub-on-dark {
+  color: #dfe6ec;
+}
+
+.small-print {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* ---------- 2 / 5. Stats (§8.1 item 2, §8.2 item 5) ---------- */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 640px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.stat {
+  padding: 1.75rem 1rem;
+  border-top: 4px solid var(--color-primary);
+  background: var(--color-bg);
+  text-align: center;
+}
+
+.stat-value {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-primary-action);
+}
+
+.stat-label {
+  margin: 0.25rem 0 0;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.award-note {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-bg);
+}
+
+/* ---------- 3. The Crisis in Our Classrooms (navy band) ---------- */
+
+.crisis-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .crisis-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+.crisis-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.bold-lead-list,
+.check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bold-lead-list li {
+  position: relative;
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.bold-lead-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+/* ---------- 4. How IA LABS Bridges the Gap ---------- */
+
+.bridge-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .bridge-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.bridge-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border: 1px solid #e5e9ec;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+/* Decorative card glyph rendered as a background so it needs no alt text. */
+.bridge-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0.75rem;
+  background-image: var(--bridge-icon);
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.bridge-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  color: var(--color-primary-action);
+}
+
+.bridge-tagline {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.bridge-gap,
+.bridge-solution {
+  margin-bottom: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+/* ---------- 5. Testimonials ---------- */
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.testimonial {
+  margin: 0;
+  padding: 1.75rem;
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-bg);
+}
+
+.stars {
+  margin: 0 0 0.75rem;
+  color: var(--color-primary-action);
+  font-size: 1.125rem;
+  letter-spacing: 0.15em;
+}
+
+.testimonial-text {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.testimonial-author {
+  margin-top: 1rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* ---------- 6. Accordions (§6.3: native details/summary, CSS "+" marker) ---------- */
+
+.accordion {
+  border-bottom: 1px solid #e5e9ec;
+}
+
+.accordion-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--font-head);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-primary-action);
+}
+
+.accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--color-muted);
+}
+
+.accordion[open] .accordion-summary::after {
+  content: "–";
+}
+
+.accordion-body {
+  max-width: 52rem;
+  padding-bottom: 1rem;
+}
+
+/* ---------- 7. Carousel (§6.3) ---------- */
+
+.carousel-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-track:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.carousel-slide {
+  flex: none;
+  width: min(85vw, 720px);
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.carousel-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.carousel-btn {
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--color-primary-action);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-primary-action);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel-btn:hover:not(:disabled) {
+  background: var(--color-primary-action);
+  color: #fff;
+}
+
+.carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.band-navy .carousel-btn {
+  border-color: #fff;
+  color: #fff;
+}
+
+.band-navy .carousel-btn:hover:not(:disabled) {
+  background: #fff;
+  color: var(--color-navy);
+}
+
+/* ---------- 8. CTA band ---------- */
+
+.cta-band {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.cta-band p {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+/* ---------- About page (§8.2) ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+.split-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.check-list li {
+  position: relative;
+  margin-bottom: 0.75rem;
+  padding-left: 1.75rem;
+}
+
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--color-primary-action);
+}
+
+.diff-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .diff-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.diff-item {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--color-bg-alt);
+}
+
+.photo-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.photo-strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* ---------- Liability waiver (§8.6) ---------- */
+
+.legal p {
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Stub note (removed as T3–T8 fill pages in) ---------- */
+
+.stub-note {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-bg-alt);
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

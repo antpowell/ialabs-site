@@ -1,0 +1,263 @@
+# Gallery images in display order (live photo-gallery page: 3 Jetpack slideshows,
+# 63 unique images — audit said 65; live wins, see DECISIONS.md).
+# Files: src/assets/gallery/<file>-{400,800,1200}w.webp
+# Alts are auto-generated placeholders (media library had 1/193 alt texts);
+# owner should refine them — tracked in DECISIONS.md.
+images:
+  dsc00428-crop-2:
+    file: "dsc00428-crop-2"
+    alt: "IA LABS STEAM program photo 1"
+  dsc00437-2:
+    file: "dsc00437-2"
+    alt: "IA LABS STEAM program photo 2"
+  dsc00452-2:
+    file: "dsc00452-2"
+    alt: "IA LABS STEAM program photo 3"
+  dsc00453-2:
+    file: "dsc00453-2"
+    alt: "IA LABS STEAM program photo 4"
+  dsc00454-1:
+    file: "dsc00454-1"
+    alt: "IA LABS STEAM program photo 5"
+  dsc00464-1:
+    file: "dsc00464-1"
+    alt: "IA LABS STEAM program photo 6"
+  dsc00467-1:
+    file: "dsc00467-1"
+    alt: "IA LABS STEAM program photo 7"
+  img_5883:
+    file: "img_5883"
+    alt: "IA LABS STEAM program photo 8"
+  img_5898:
+    file: "img_5898"
+    alt: "IA LABS STEAM program photo 9"
+  img_5932:
+    file: "img_5932"
+    alt: "IA LABS STEAM program photo 10"
+  img_5933:
+    file: "img_5933"
+    alt: "IA LABS STEAM program photo 11"
+  img_5949:
+    file: "img_5949"
+    alt: "IA LABS STEAM program photo 12"
+  img_5956:
+    file: "img_5956"
+    alt: "IA LABS STEAM program photo 13"
+  img_5971:
+    file: "img_5971"
+    alt: "IA LABS STEAM program photo 14"
+  img_5999:
+    file: "img_5999"
+    alt: "IA LABS STEAM program photo 15"
+  img_6014:
+    file: "img_6014"
+    alt: "IA LABS STEAM program photo 16"
+  img_6058:
+    file: "img_6058"
+    alt: "IA LABS STEAM program photo 17"
+  img_6079:
+    file: "img_6079"
+    alt: "IA LABS STEAM program photo 18"
+  img_6084:
+    file: "img_6084"
+    alt: "IA LABS STEAM program photo 19"
+  img_6095:
+    file: "img_6095"
+    alt: "IA LABS STEAM program photo 20"
+  img_6098:
+    file: "img_6098"
+    alt: "IA LABS STEAM program photo 21"
+  img_6110:
+    file: "img_6110"
+    alt: "IA LABS STEAM program photo 22"
+  img_6117:
+    file: "img_6117"
+    alt: "IA LABS STEAM program photo 23"
+  img_6134:
+    file: "img_6134"
+    alt: "IA LABS STEAM program photo 24"
+  img_6138:
+    file: "img_6138"
+    alt: "IA LABS STEAM program photo 25"
+  img_6167:
+    file: "img_6167"
+    alt: "IA LABS STEAM program photo 26"
+  img_6535:
+    file: "img_6535"
+    alt: "IA LABS STEAM program photo 27"
+  img_6489:
+    file: "img_6489"
+    alt: "IA LABS STEAM program photo 28"
+  img_6496:
+    file: "img_6496"
+    alt: "IA LABS STEAM program photo 29"
+  img_6499:
+    file: "img_6499"
+    alt: "IA LABS STEAM program photo 30"
+  img_6507:
+    file: "img_6507"
+    alt: "IA LABS STEAM program photo 31"
+  img_6509:
+    file: "img_6509"
+    alt: "IA LABS STEAM program photo 32"
+  img_6514:
+    file: "img_6514"
+    alt: "IA LABS STEAM program photo 33"
+  img_6523:
+    file: "img_6523"
+    alt: "IA LABS STEAM program photo 34"
+  img_6527:
+    file: "img_6527"
+    alt: "IA LABS STEAM program photo 35"
+  img_6542:
+    file: "img_6542"
+    alt: "IA LABS STEAM program photo 36"
+  img_6543:
+    file: "img_6543"
+    alt: "IA LABS STEAM program photo 37"
+  img_6546:
+    file: "img_6546"
+    alt: "IA LABS STEAM program photo 38"
+  img_6549:
+    file: "img_6549"
+    alt: "IA LABS STEAM program photo 39"
+  img_6551:
+    file: "img_6551"
+    alt: "IA LABS STEAM program photo 40"
+  img_6554:
+    file: "img_6554"
+    alt: "IA LABS STEAM program photo 41"
+  img_6557:
+    file: "img_6557"
+    alt: "IA LABS STEAM program photo 42"
+  img_6560:
+    file: "img_6560"
+    alt: "IA LABS STEAM program photo 43"
+  img_6562:
+    file: "img_6562"
+    alt: "IA LABS STEAM program photo 44"
+  img_6564:
+    file: "img_6564"
+    alt: "IA LABS STEAM program photo 45"
+  img_6579:
+    file: "img_6579"
+    alt: "IA LABS STEAM program photo 46"
+  img_6707:
+    file: "img_6707"
+    alt: "IA LABS STEAM program photo 47"
+  img_6695:
+    file: "img_6695"
+    alt: "IA LABS STEAM program photo 48"
+  img_6713:
+    file: "img_6713"
+    alt: "IA LABS STEAM program photo 49"
+  img_6641:
+    file: "img_6641"
+    alt: "IA LABS STEAM program photo 50"
+  img_6659:
+    file: "img_6659"
+    alt: "IA LABS STEAM program photo 51"
+  img_6666:
+    file: "img_6666"
+    alt: "IA LABS STEAM program photo 52"
+  img_6637:
+    file: "img_6637"
+    alt: "IA LABS STEAM program photo 53"
+  img_6809:
+    file: "img_6809"
+    alt: "IA LABS STEAM program photo 54"
+  img_6804:
+    file: "img_6804"
+    alt: "IA LABS STEAM program photo 55"
+  img_6790:
+    file: "img_6790"
+    alt: "IA LABS STEAM program photo 56"
+  img_6802:
+    file: "img_6802"
+    alt: "IA LABS STEAM program photo 57"
+  img_6730:
+    file: "img_6730"
+    alt: "IA LABS STEAM program photo 58"
+  img_6731:
+    file: "img_6731"
+    alt: "IA LABS STEAM program photo 59"
+  img_6717:
+    file: "img_6717"
+    alt: "IA LABS STEAM program photo 60"
+  img_6726:
+    file: "img_6726"
+    alt: "IA LABS STEAM program photo 61"
+  img_6715:
+    file: "img_6715"
+    alt: "IA LABS STEAM program photo 62"
+  img_6716:
+    file: "img_6716"
+    alt: "IA LABS STEAM program photo 63"
+
+# Homepage carousel: the 16 slides of the homepage Jetpack slideshow, exact order.
+# dir = which assets dir holds the webp variants (14 reuse gallery files; 2 are carousel-only).
+carousel:
+  slide_01:
+    file: "Screenshot-2026-01-04-at-1.55.37-PM"
+    dir: "carousel"
+    alt: "IA LABS in the field, slide 1"
+  slide_02:
+    file: "img_6095"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 2"
+  slide_03:
+    file: "img_5971"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 3"
+  slide_04:
+    file: "img_6809"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 4"
+  slide_05:
+    file: "img_6713"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 5"
+  slide_06:
+    file: "img_5883"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 6"
+  slide_07:
+    file: "img_6707"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 7"
+  slide_08:
+    file: "img_6666"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 8"
+  slide_09:
+    file: "img_6637"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 9"
+  slide_10:
+    file: "img_6138"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 10"
+  slide_11:
+    file: "img_6790"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 11"
+  slide_12:
+    file: "img_6543"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 12"
+  slide_13:
+    file: "img_6562"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 13"
+  slide_14:
+    file: "img_5956"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 14"
+  slide_15:
+    file: "img_5999"
+    dir: "gallery"
+    alt: "IA LABS in the field, slide 15"
+  slide_16:
+    file: "dsc00464"
+    dir: "carousel"
+    alt: "IA LABS in the field, slide 16"

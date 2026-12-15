@@ -1,0 +1,26 @@
+# Retired LMS system pages
+/dashboard/                    /courses/  301
+/student-registration/         /courses/  301
+/instructor-registration/      /courses/  301
+/cart/                         /courses/  301
+/checkout/                     /courses/  301
+# Course moves
+/quests/                       /courses/  301
+/quests/stem-explorers-adventures-in-science-tech-math-more/  /courses/stem-explorers/  301
+# Blog posts move under /iavision/
+/ia-labs-popsicle-fan-project-2025/            /iavision/ia-labs-popsicle-fan-project-2025/  301
+/windy-sticky-fan-tastic/                      /iavision/windy-sticky-fan-tastic/  301
+/led-light-lab/                                /iavision/led-light-lab/  301
+/holiday-stem-challenge-roboart/               /iavision/holiday-stem-challenge-roboart/  301
+/ia-labs-stem-day-challenge-may-18-2024/       /iavision/ia-labs-stem-day-challenge-may-18-2024/  301
+/the-art-of-connection/                        /iavision/the-art-of-connection/  301
+/beyond-the-obstacle/                          /iavision/beyond-the-obstacle/  301
+/playful-pathways-the-symbiotic-relationship-between-fun-learning-and-child-development/  /iavision/playful-pathways-the-symbiotic-relationship-between-fun-learning-and-child-development/  301
+# Archives folded into index
+/category/uncategorized/       /iavision/  301
+/category/alternative-energy/  /iavision/  301
+/category/technology/          /iavision/  301
+/author/ialabs1/               /iavision/  301
+/tag/*                         /iavision/  301
+# RSS
+/feed/                         /feed.xml  301

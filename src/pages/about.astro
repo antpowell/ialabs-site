@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Accordion from '../components/Accordion.astro';
+import StatBlock from '../components/StatBlock.astro';
+import { galleryImage, imageSet } from '../data/images';
+import { site, statList } from '../data/load';
+
+// §8.2 item 1 — the live About page opens with a cover image behind the title.
+const aboutCover = imageSet('img_6641', 'gallery');
+
+// §8.2 item 2 — "Who We Are" carries a floated image on the live page.
+const whoWeAre = imageSet('Screenshot-2026-01-04-at-1.55.37-PM', 'carousel');
+
+const problemPoints = [
+  '70% of inner-city schools lack specialized STEAM equipment',
+  'Students rarely see mentors who look like them in tech',
+  'Elite STEAM camps cost thousands, excluding those who need them most',
+];
+
+const differences = [
+  {
+    lead: 'Veteran Leadership:',
+    body: 'Our founders bring military discipline, dedication, and a mission-focused approach to STEAM education.',
+  },
+  {
+    lead: 'Authentic Connection:',
+    body: 'We come from the same backgrounds as the students we serve. That gives us unique insight into meeting not just academic needs, but mental and emotional ones too.',
+  },
+  {
+    lead: 'Family-Centered:',
+    body: 'We don’t just teach kids—we engage entire families, creating lasting impact that extends into homes and communities.',
+  },
+  {
+    lead: 'Proven Results:',
+    body: 'Nearly a decade of impact and award-winning research demonstrate our effectiveness.',
+  },
+];
+
+const involvement = [
+  'Partner with us: Bring STEAM Family Challenges to your community',
+  'Support our mission: Help us expand access to quality STEAM education',
+  'Volunteer: Share your expertise and inspire the next generation',
+  'Stay connected: Follow our journey on LinkedIn',
+];
+
+const vision =
+  'We envision a future where every child has access to world-class STEAM education, where young people from all backgrounds see themselves as future scientists, engineers, and innovators—and where families learn and grow together.';
+
+const closing =
+  'Together, we’re building bridges to brighter futures—one workshop, one family, one breakthrough at a time.';
+
+// The live About page closes with an eight-photo strip.
+const stripFiles = [
+  'img_6713',
+  'img_6637',
+  'img_6641',
+  'img_6666',
+  'img_6695',
+  'img_6560',
+  'img_6551',
+  'img_6543',
+];
+const strip = stripFiles.map((file) => galleryImage(file));
+---
+
+<BaseLayout
+  title="About – IA LABS"
+  description="Veteran-Led STEAM Education for Underserved Communities"
+>
+  {/* 1. About IA Labs */}
+  <section class="hero" style={`--hero-image:url('${aboutCover.src}')`}>
+    <div class="container">
+      <h1>About IA Labs</h1>
+      <p class="sub sub-on-dark">Veteran-Led STEAM Education for Underserved Communities</p>
+      <p class="badge">Established 2015</p>
+      <p class="hero-actions">
+        <a class="btn" href={site.external.impact_deck} target="_blank" rel="noopener"
+          >Download Our Partnership Deck</a
+        >
+      </p>
+    </div>
+  </section>
+
+  {/* 2. Who We Are */}
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2 class="heading-accent">Who We Are</h2>
+        <p>
+          IA Labs is a veteran-led 501(c)(3) nonprofit organization (EIN 99-0865238) headquartered
+          in Houston, Texas. Founded in 2015 by three Computer Science alumni from Texas Southern
+          University, we’re on a mission to make quality STEAM education accessible to every
+          child—regardless of their zip code.
+        </p>
+        <p>
+          We’re not outsiders looking in. We’re educators who’ve lived the challenges our students
+          face. As veterans and graduates of an HBCU, we understand what it takes to overcome
+          barriers and succeed in tech fields. That lived experience drives everything we do.
+        </p>
+      </div>
+      <div class="split-media">
+        <img
+          src={whoWeAre.src}
+          srcset={whoWeAre.srcset}
+          sizes="(min-width: 768px) 45vw, 92vw"
+          width={whoWeAre.width}
+          height={whoWeAre.height}
+          alt="IA LABS students building and testing projects at a hands-on workshop"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  {/* 3. The Problem We’re Solving */}
+  <section class="section bg-alt">
+    <div class="container">
+      <h2 class="heading-accent">The Problem We’re Solving</h2>
+      <p class="lead">
+        <strong>At IA Labs, we believe a child’s future shouldn’t be determined by their zip code.</strong>
+      </p>
+      <ul class="check-list">
+        {problemPoints.map((point) => <li>{point}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {/* 4. What We Do */}
+  <section class="section">
+    <div class="container">
+      <h2 class="heading-accent">What We Do</h2>
+
+      <Accordion title="Community Events">
+        <p>
+          From robotics showcases to engineering challenges, we create spaces where families can
+          learn together. Because when parents are engaged in their children’s STEAM education,
+          everyone wins.
+        </p>
+      </Accordion>
+
+      <Accordion title="STEAM Family Challenges">
+        <p>
+          Our signature hands-on workshops bring families together to explore science, technology,
+          engineering, art, and math. Every workshop includes supplies and take-home projects.
+        </p>
+      </Accordion>
+
+      <Accordion title="School Outreach Programs">
+        <p>
+          We bring engaging STEAM workshops, experiments, and activities directly to schools in
+          underserved communities. We’re not just teaching formulas—we’re sparking curiosity and
+          nurturing future innovators.
+        </p>
+      </Accordion>
+    </div>
+  </section>
+
+  {/* 5. Our Impact */}
+  <section class="section bg-alt">
+    <div class="container">
+      <h2 class="heading-accent">Our Impact</h2>
+      <p class="lead">Since 2015, we’ve made a measurable difference:</p>
+      <div class="stats-grid">
+        {statList.map((stat) => <StatBlock value={stat.value} label={stat.label} />)}
+      </div>
+      <p class="award-note">
+        <strong>Award-Winning Approach:</strong> Our research in STEAM Education won 1st place at the
+        Emerging Researchers Network Conference in 2017
+      </p>
+    </div>
+  </section>
+
+  {/* 6. What Makes Us Different */}
+  <section class="section">
+    <div class="container">
+      <h2 class="heading-accent">What Makes Us Different</h2>
+      <div class="diff-grid">
+        {
+          differences.map((item) => (
+            <p class="diff-item">
+              <strong>{item.lead}</strong> {item.body}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 7. IA Labs Vision */}
+  <section class="section band-navy">
+    <div class="container">
+      <h2>IA Labs Vision</h2>
+      <p class="lead">{vision}</p>
+    </div>
+  </section>
+
+  {/* 8. Get Involved with IA Labs */}
+  <section class="section">
+    <div class="container">
+      <h2 class="heading-accent">Get Involved with IA Labs</h2>
+      <p>
+        Whether you’re a community partner, corporate sponsor, volunteer, or supporter, there’s a
+        place for you at IA Labs.
+      </p>
+      <ul class="check-list">
+        {involvement.map((item) => <li>{item}</li>)}
+      </ul>
+      <p>{closing}</p>
+      <p class="hero-actions hero-actions-start">
+        <a class="btn" href={site.external.impact_deck} target="_blank" rel="noopener"
+          >Download Our Partnership Deck</a
+        >
+      </p>
+
+      <div class="photo-strip">
+        {
+          strip.map((photo) => (
+            <img
+              src={photo.src}
+              srcset={photo.srcset}
+              sizes="(min-width: 768px) 22vw, 45vw"
+              width={photo.width}
+              height={photo.height}
+              alt={photo.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

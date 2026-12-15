@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Accordion from '../components/Accordion.astro';
+import Carousel from '../components/Carousel.astro';
+import StatBlock from '../components/StatBlock.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import { imageSet } from '../data/images';
+import { site, statList, testimonials } from '../data/load';
+
+import heroImage from '../assets/img/hero.webp';
+import bridgeAccessIcon from '../assets/img/3-1.webp';
+import bridgeMentorshipIcon from '../assets/img/1-3.webp';
+import bridgeFutureIcon from '../assets/img/2-1.webp';
+
+// §8.1 item 1 — the meta description is the hero paragraph.
+const heroParagraph =
+  'IA LABS bridges the “Innovation Gap” by bringing high-level STEAM labs and veteran-led mentorship directly into Houston’s underserved communities. We turn “What if?” into “I can.”';
+
+// §8.1 item 3 — the live crisis band reuses the same graphic as carousel slide 1.
+const crisisImage = imageSet('Screenshot-2026-01-04-at-1.55.37-PM', 'carousel');
+
+const crisisPoints = [
+  {
+    lead: 'Lack of Equipment:',
+    body: '70% of inner-city schools lack the specialized equipment needed for modern robotics and engineering.',
+  },
+  {
+    lead: 'The Guidance Gap:',
+    body: 'Students rarely see mentors who look like them or come from their backgrounds succeeding in high-tech fields.',
+  },
+  {
+    lead: 'The Cost Barrier:',
+    body: 'Elite STEM camps cost thousands. We believe a child’s zip code shouldn’t determine their future.',
+  },
+];
+
+const bridges = [
+  {
+    title: 'The Access Bridge',
+    icon: bridgeAccessIcon,
+    tagline: 'A student’s zip code should not determine the quality of their equipment rooms',
+    gap: 'Most high-tech learning happens in expensive private labs or affluent districts.',
+    solution:
+      'We bring the lab to the student. IA LABS operates as a “mobile infrastructure,” providing high-grade robotics, 3D printers, and engineering kits directly to community centers and Title I schools.',
+  },
+  {
+    title: 'The Mentorship Bridge',
+    icon: bridgeMentorshipIcon,
+    tagline:
+      'You can’t be what you can’t see. We provide the role models that bridge the representation gap.',
+    gap: 'Students in inner cities rarely see STEM professionals who share their background or life experience.',
+    solution:
+      'Veteran-Led Guidance. Our instructors are military veterans who bring discipline, real-world engineering experience, and a mission-first mindset. We don’t just teach coding; we model leadership.',
+  },
+  {
+    title: 'The Future Bridge',
+    icon: bridgeFutureIcon,
+    tagline:
+      'We are building a talent pipeline for Houston’s future, ensuring our students are “Day 1 Ready” for the modern workforce.',
+    gap: 'Traditional education often stops at “theory,” leaving students unprepared for high-paying tech roles.',
+    solution:
+      'Through IAVision and our hands-on Genius Labs, we focus on project-based learning that mirrors real-world engineering challenges. We build the “soft skills” of problem-solving and resilience alongside the “hard skills” of technology.',
+  },
+];
+
+const testimonialList = [testimonials.evelyn_hawthorne, testimonials.maxwell_sterling];
+---
+
+<BaseLayout
+  title="IA LABS – Veteran-Led STEAM Education in Houston"
+  description={heroParagraph}
+>
+  {/* 1. Hero */}
+  <section class="hero" style={`--hero-image:url('${heroImage.src}')`}>
+    <div class="container">
+      <h1>Talent is Universal. Opportunity is Not.</h1>
+      <img
+        class="hero-logo"
+        src="/assets/img/logo.webp"
+        width="1024"
+        height="396"
+        alt="IA LABS"
+      />
+      <p>{heroParagraph}</p>
+      <p class="hero-actions">
+        <a class="btn" href={site.external.donations} target="_blank" rel="noopener">DONATIONS</a>
+        <a class="btn btn-outline" href={site.external.impact_deck} target="_blank" rel="noopener"
+          >SEE OUR IMPACT</a
+        >
+      </p>
+    </div>
+  </section>
+
+  {/* 2. IA LABS BY THE NUMBERS */}
+  <section class="section bg-alt">
+    <div class="container">
+      <h2 class="heading-accent">IA LABS BY THE NUMBERS</h2>
+      <div class="stats-grid">
+        {statList.map((stat) => <StatBlock value={stat.value} label={stat.label} />)}
+      </div>
+    </div>
+  </section>
+
+  {/* 3. The Crisis in Our Classrooms */}
+  <section class="band-navy section">
+    <div class="container crisis-grid">
+      <div class="crisis-media">
+        <img
+          src={crisisImage.src}
+          srcset={crisisImage.srcset}
+          sizes="(min-width: 768px) 45vw, 92vw"
+          width={crisisImage.width}
+          height={crisisImage.height}
+          alt="IA LABS students and mentors working together at a community STEAM event"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="crisis-body">
+        <h2>The Crisis in Our Classrooms:</h2>
+        <ul class="bold-lead-list">
+          {
+            crisisPoints.map((point) => (
+              <li>
+                <strong>{point.lead}</strong> {point.body}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* 4. How IA LABS Bridges the Gap */}
+  <section class="section">
+    <div class="container">
+      <h2 class="heading-accent">How IA LABS Bridges the Gap</h2>
+      <p class="lead">
+        <em>
+          We don’t just provide tools; we create a pathway. IA LABS targets the specific barriers
+          that prevent brilliant students in underserved areas from entering the innovation economy.
+        </em>
+      </p>
+      <div class="bridge-grid">
+        {
+          bridges.map((bridge) => (
+            <article class="bridge-card">
+              <span
+                class="bridge-icon"
+                aria-hidden="true"
+                style={`--bridge-icon:url('${bridge.icon.src}')`}
+              />
+              <h3 class="bridge-title">{bridge.title}</h3>
+              <p class="bridge-tagline">{bridge.tagline}</p>
+              <p class="bridge-gap">
+                <strong>The Gap:</strong> {bridge.gap}
+              </p>
+              <p class="bridge-solution">
+                <strong>Our Solution:</strong> {bridge.solution}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 5. Testimonials */}
+  <section class="section bg-alt">
+    <div class="container">
+      <h2 class="heading-accent">Trusted by Families and Communities</h2>
+      <div class="testimonial-grid">
+        {
+          testimonialList.map((testimonial) => (
+            <TestimonialCard
+              name={testimonial.name}
+              rating={testimonial.rating}
+              text={testimonial.text}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 6. What we do. */}
+  <section class="section">
+    <div class="container">
+      <h2 class="heading-accent">What we do.</h2>
+
+      <Accordion title="Community Outreach">
+        <p>
+          At <strong>IA LABS</strong>, we’re on a mission to transform lives through the power of
+          science, technology, engineering, and mathematics (STEM). Our community outreach program
+          bridges gaps, breaks barriers, and inspires change.
+        </p>
+      </Accordion>
+
+      <Accordion title="Knowledge Portal | IAVision">
+        <p>
+          Check out <a href="/iavision/"><strong>IAVision</strong></a>, where knowledge knows no
+          bounds. Whether you’re a curious learner, an aspiring professional, or simply hungry for
+          wisdom, our vast library of educational video content and courses awaits you.
+        </p>
+      </Accordion>
+
+      <Accordion title="After School Program | Genius Labs" open>
+        <p>
+          Are you ready to unlock the secrets of science, technology, engineering, and mathematics?
+          Look no further than <strong>Genius Labs</strong>! Our after-school program is a dynamic
+          playground where curiosity takes flight and innovation knows no bounds.
+        </p>
+      </Accordion>
+
+      <Accordion title="Want to Donate?">
+        <p>
+          At <strong>IA LABS</strong>, we’re on a quest to ignite young minds, foster innovation,
+          and build a brighter future. But we can’t do it alone. Your generosity can make a profound
+          impact! Here’s how you can contribute:
+        </p>
+        <p>
+          <a class="btn" href={site.external.donations} target="_blank" rel="noopener">DONATIONS</a>
+        </p>
+      </Accordion>
+    </div>
+  </section>
+
+  {/* 7. MEET US IN THE FIELD */}
+  <section class="band-navy section">
+    <div class="container">
+      <h2>MEET US IN THE FIELD</h2>
+      <Carousel />
+    </div>
+  </section>
+
+  {/* 8. Build the Future With Us. */}
+  <section class="band-navy section cta-band">
+    <div class="container">
+      <h2>Build the Future With Us.</h2>
+      <p>
+        Whether you represent a school, a corporation, or a local community, we have the framework
+        to bring STEAM to your doorstep.
+      </p>
+      <p class="hero-actions">
+        <a class="btn" href={site.external.impact_deck} target="_blank" rel="noopener"
+          >Download Partnership Deck (PDF)</a
+        >
+        <a class="btn btn-outline" href="/info/">Contact Us</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

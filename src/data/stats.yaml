@@ -1,0 +1,12 @@
+# Impact numbers (§8.1 item 2 on Home, §8.2 item 5 on About).
+# Display order lives in src/data/load.ts (statList) because the minimal parser
+# has no list syntax — see DECISIONS.md.
+lives_impacted:
+  value: "500+"
+  label: "Lives Impacted"
+active_steam_programs:
+  value: "20+"
+  label: "Active STEAM Programs"
+veteran_led_mentorship:
+  value: "100%"
+  label: "Veteran-Led Mentorship"
