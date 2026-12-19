@@ -1,15 +1,51 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+// T6 - Photo gallery page (spec 8.5). Renders every gallery.yaml image in
+// YAML order as a responsive grid; clicking a thumbnail opens the Lightbox
+// component (src/scripts/lightbox.ts: Esc closes, arrows navigate, Tab is
+// trapped, body scroll locks, focus returns). Alts come from gallery.yaml
+// (placeholder text until the owner refines - see DECISIONS.md); variants and
+// srcsets are built by src/data/images.ts. Test contract: grid count must
+// match gallery.yaml exactly (63 images).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Lightbox from "../components/Lightbox.astro";
+import { gallery } from "../data/load";
+import { galleryImage } from "../data/images";
+
+// Object.values keeps the gallery.yaml document order (the minimal parser in
+// load.ts inserts map keys in file order).
+const entries = Object.values(gallery.images);
 ---
 
-<BaseLayout title="Photo Gallery – IA LABS">
+<BaseLayout title="Photo Gallery — IA LABS" description="Photos from iA LABS hands-on STEAM programs.">
   <section class="section">
     <div class="container">
       <h1>Photo Gallery</h1>
-      <p class="stub-note">
-        T1 shell — image grid and Lightbox (§8.5) are built in task T6 after
-        T2 extraction populates the gallery assets.
-      </p>
+      <div class="gallery-grid" data-gallery>
+        {entries.map((entry) => {
+          const img = galleryImage(entry.file);
+          return (
+            <button
+              type="button"
+              class="gallery-item"
+              data-lightbox
+              data-full={img.src}
+              data-alt={img.alt}
+            >
+              <img
+                src={img.src}
+                srcset={img.srcset}
+                sizes="(min-width: 1024px) 220px, (min-width: 640px) 33vw, 45vw"
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          );
+        })}
+      </div>
     </div>
   </section>
+  <Lightbox />
 </BaseLayout>

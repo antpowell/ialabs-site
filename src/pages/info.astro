@@ -1,5 +1,52 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+// /info/ — event registration (§8.4, §10.2): title "Register – IA LABS",
+// FormBlock formKey="registration".
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FormBlock from "../components/FormBlock.astro";
+import { upcomingEvents } from "../data/load";
+import type { FormField } from "../components/form-types";
+
+const eventOptions = upcomingEvents().map((event) => ({
+  value: event.name,
+  label: `${event.name} (${event.date})`,
+}));
+
+const fields: FormField[] = [
+  {
+    name: "family_name",
+    label: "Family Name",
+    required: true,
+    maxlength: 120,
+    autocomplete: "family-name",
+  },
+  { name: "email", label: "Email", type: "email", required: true, maxlength: 254, autocomplete: "email" },
+  { name: "phone", label: "Phone", type: "tel", required: true, maxlength: 30, autocomplete: "tel" },
+  {
+    name: "event",
+    label: "What Event Are We Attending",
+    type: "select",
+    required: true,
+    options: eventOptions,
+    emptyState: "No upcoming events — use this form to contact us",
+  },
+  { name: "adults", label: "Number of Adults Attending", type: "select", required: true, options: ["1", "2", "3", "4", "5"] },
+  {
+    name: "children",
+    label: "Number of Children Attending",
+    type: "select",
+    required: true,
+    options: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10+"],
+  },
+  {
+    name: "referral",
+    label: "How did you hear about us",
+    type: "select",
+    options: ["Social Media", "News Network", "Friend"],
+  },
+  { name: "dietary", label: "Dietary Restrictions or Food Allergies", maxlength: 300 },
+  { name: "accommodations", label: "Special Accommodations Needed", maxlength: 300 },
+  { name: "comments", label: "Additional Comments", type: "textarea", rows: 5, maxlength: 2000 },
+];
 ---
 
 <BaseLayout title="Register – IA LABS">
@@ -10,9 +57,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         If you’re interested in attending a workshop, contributing, or making a donation, please
         complete the form, and we’ll get back to you as soon as possible.
       </p>
-      <p class="stub-note">
-        T4 shell — intro copy is live; the event registration form (FormBlock, §10.2) lands in T7.
-      </p>
+      <FormBlock
+        formKey="registration"
+        fields={fields}
+        submitLabel="Submit"
+        successMessage="Thank you for your response. ✨"
+        subject="IA LABS — Event registration"
+      />
     </div>
   </section>
 </BaseLayout>

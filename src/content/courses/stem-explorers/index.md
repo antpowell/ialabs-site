@@ -1,8 +1,8 @@
 ---
 title: "STEM Explorers: Adventures in Science, Tech, Math & More!"
 description: "A hands-on STEM course for ages 6–9 (Grades 1–3): four zones covering science, technology, engineering, and math, each with short lessons and a mini quiz."
+videoThumbnail: ../../../assets/img/posts/youtube-I33ExhNW5WQ.webp
 ---
-[![Watch the video on YouTube](../../assets/img/posts/youtube-I33ExhNW5WQ.webp)](https://www.youtube.com/watch?v=I33ExhNW5WQ)
 
 *▶ This video is hosted on YouTube — click the thumbnail to watch it there.*
 

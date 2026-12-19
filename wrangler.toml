@@ -1,0 +1,17 @@
+# Cloudflare Pages project + D1 binding (Variant B, T7).
+# 1. Create the database:  npx wrangler d1 create ialabs-forms
+# 2. Paste the printed database_id below (replaces REPLACE_WITH_D1_DATABASE_ID).
+# 3. Bindings in this file are applied when the Pages project is created/deployed.
+name = "ialabs-site"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "./dist"
+
+[vars]
+# Plain-text non-secret vars. Secrets (RESEND_API_KEY, FROM_EMAIL, IP_HASH_SALT) go
+# through `wrangler pages secret put`; NOTIFY_EMAIL may live here or as a secret.
+NOTIFY_EMAIL = "powell.anthony.e+ialabs@gmail.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ialabs-forms"
+database_id = "3aded858-b696-4145-bb24-2e49330df359"

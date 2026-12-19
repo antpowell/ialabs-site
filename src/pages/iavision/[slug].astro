@@ -1,0 +1,76 @@
+---
+// T5 - IAVISION post template (spec sections 8.3 / 9.1). One page per post at
+// /iavision/{slug}/ : exact-title H1, category chip, hero image, the rendered
+// Markdown body, prev/next chain (newest-first order; WordPress convention:
+// Previous = older post), comments mount (provider deliberately unnamed), and
+// an Article JSON-LD block.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { sortPosts, formatPostDate, postSlug } from "../../data/posts";
+
+export async function getStaticPaths() {
+  const posts = sortPosts(
+    (await getCollection("posts")).filter((post) => !post.data.draft),
+  );
+  return posts.map((post, index) => ({
+    params: { slug: postSlug(post.id) },
+    props: { post, prev: posts[index + 1], next: posts[index - 1] },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content } = await post.render();
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: post.data.title,
+  datePublished: post.data.date.toISOString(),
+  author: { "@type": "Person", name: post.data.author },
+  mainEntityOfPage: canonical.href,
+};
+---
+<BaseLayout title={`${post.data.title} — IA LABS`} description={post.data.excerpt}>
+  <article class="section post-article" data-pagefind-body>
+    <div class="container article-container">
+      <nav class="article-breadcrumb" aria-label="Breadcrumb">
+        <a href="/iavision/">IAVision</a>
+        <span aria-hidden="true"> / </span>
+        <span>{post.data.title}</span>
+      </nav>
+      <h1 class="article-title">{post.data.title}</h1>
+      <p class="article-meta">
+        <time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
+        <span class="category" data-category={post.data.category}>{post.data.category}</span>
+      </p>
+      <div class="hero article-hero">
+        <img
+          src={post.data.hero.src}
+          width={post.data.hero.width}
+          height={post.data.hero.height}
+          alt={post.data.title}
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+      <div class="prose">
+        <Content />
+      </div>
+      <p class="byline">Written by {post.data.author}</p>
+      <nav class="post-nav" aria-label="More posts">
+        {prev && (
+          <a class="prev-post" rel="prev" href={`/iavision/${postSlug(prev.id)}/`}>
+            Previous: {prev.data.title}
+          </a>
+        )}
+        {next && (
+          <a class="next-post" rel="next" href={`/iavision/${postSlug(next.id)}/`}>
+            Next: {next.data.title}
+          </a>
+        )}
+      </nav>
+      <div id="comments" class="comments" data-comments-flag="off"></div>
+    </div>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline></script>
+</BaseLayout>

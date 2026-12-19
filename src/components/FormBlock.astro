@@ -1,0 +1,86 @@
+---
+// FormBlock — shared accessible form component (§6.3, §10).
+//
+// Labels + HTML5 constraints; a `_gotcha` honeypot hidden from sighted and
+// screen-reader users (not tabbable); an inline success panel with role="status".
+// src/scripts/formblock.ts upgrades submission to fetch. Without JS the native
+// POST still reaches /api/forms/<form>, and the worker redirects to the matching
+// /thanks/ page (§10.1).
+import type { FormField, FormFieldOption } from "./form-types";
+
+interface Props {
+  formKey: "registration" | "waiver" | "resources";
+  fields: FormField[];
+  submitLabel: string;
+  successMessage: string;
+  subject: string;
+  /** Optional download link shown in the resources success panel (Q6). */
+  downloadUrl?: string;
+}
+
+const { formKey, fields, submitLabel, successMessage, subject, downloadUrl } = Astro.props;
+const normalise = (option: string | FormFieldOption): FormFieldOption =>
+  typeof option === "string" ? { value: option, label: option } : { value: option.value, label: option.label ?? option.value };
+---
+
+<div class="formblock" data-formblock-container>
+  <form class="formblock-form" method="post" action={`/api/forms/${formKey}`} data-formblock>
+    <input type="hidden" name="_subject" value={subject} />
+    <div class="formblock-hp" aria-hidden="true">
+      <label for={`gotcha-${formKey}`}>Leave this field empty</label>
+      <input id={`gotcha-${formKey}`} type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+    </div>
+    {fields.map((field) =>
+      field.type === "select" && (field.options?.length ?? 0) === 0 && field.emptyState ? (
+        <p class="formblock-empty">{field.emptyState}</p>
+      ) : (
+        <p class="formblock-field">
+          <label for={`f-${formKey}-${field.name}`}>
+            {field.label}
+            {field.required && <span aria-hidden="true"> *</span>}
+          </label>
+          {field.type === "select" ? (
+            <select id={`f-${formKey}-${field.name}`} name={field.name} required={field.required} autocomplete={field.autocomplete}>
+              <option value="">Select…</option>
+              {(field.options ?? []).map((option) => {
+                const opt = normalise(option);
+                return <option value={opt.value}>{opt.label}</option>;
+              })}
+            </select>
+          ) : field.type === "textarea" ? (
+            <textarea
+              id={`f-${formKey}-${field.name}`}
+              name={field.name}
+              required={field.required}
+              rows={field.rows ?? 4}
+              maxlength={field.maxlength}
+              placeholder={field.placeholder}
+            ></textarea>
+          ) : (
+            <input
+              id={`f-${formKey}-${field.name}`}
+              name={field.name}
+              type={field.type ?? "text"}
+              required={field.required}
+              maxlength={field.maxlength}
+              placeholder={field.placeholder}
+              autocomplete={field.autocomplete}
+            />
+          )}
+        </p>
+      ),
+    )}
+    <p class="formblock-submit">
+      <button class="btn" type="submit">{submitLabel}</button>
+    </p>
+    <p class="formblock-error" role="alert" data-formblock-error hidden></p>
+  </form>
+  <div class="formblock-success" role="status" data-formblock-success hidden>
+    <p class="formblock-success-message">{successMessage}</p>
+    {downloadUrl && <p><a class="btn" href={downloadUrl}>Download the STEAM resource pack</a></p>}
+  </div>
+</div>
+
+<script>
+  import "../scripts/formblock";
+</script>

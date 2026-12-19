@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Your resources are on the way";
+const description = "Your free STEAM resources request for IA LABS was received.";
+---
+
+<BaseLayout title={title + " — IA LABS"} description={description}>
+  <section class="page-intro wrap-sm">
+    <p class="eyebrow">Free resources</p>
+    <h1>Your resources are on the way</h1>
+    <p class="lead">Your request was received. The download link will be sent to the email address you provided.</p>
+    <p><a class="link-arrow" href="/resources/">Request resources again &rarr;</a></p>
+    <p><a class="link-arrow" href="/">Back to the home page &rarr;</a></p>
+  </section>
+</BaseLayout>

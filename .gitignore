@@ -3,3 +3,8 @@ dist/
 .astro/
 originals/
 .env
+tests/e2e/results/RUN-*
+.dev.vars
+.wrangler/
+.dsh-tools/
+build.log

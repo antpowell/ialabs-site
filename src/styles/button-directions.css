@@ -1,0 +1,511 @@
+/* ==========================================================================
+   Hidden button developer mode
+   Default is Focus Marks (buttons.css). Opt-in preview directions are scoped
+   to html[data-button-style="signal-pill|hover-rule"].
+   ========================================================================== */
+
+/* ---------- Signal Pill (Option A) ---------- */
+
+html[data-button-style="signal-pill"] .btn::before,
+html[data-button-style="signal-pill"] .btn-outline::before,
+html[data-button-style="signal-pill"] .nav-toggle::before,
+html[data-button-style="signal-pill"] .search-placeholder::before {
+  content: none;
+}
+
+html[data-button-style="signal-pill"] .btn,
+html[data-button-style="signal-pill"] .btn-outline,
+html[data-button-style="signal-pill"] .nav-toggle,
+html[data-button-style="signal-pill"] .search-placeholder {
+  border: 0;
+  border-radius: 999px;
+  background-image: none;
+  background-size: auto;
+  box-shadow: none;
+}
+
+html[data-button-style="signal-pill"] .btn,
+html[data-button-style="signal-pill"] .hero .btn:not(.btn-outline),
+html[data-button-style="signal-pill"] .band-navy .btn:not(.btn-outline),
+html[data-button-style="signal-pill"] .site-footer .btn:not(.btn-outline) {
+  --fm-bg: var(--color-primary);
+  --fm-bg-hover: var(--color-primary-dark);
+  --fm-fg: var(--color-ink);
+  --fm-ring: var(--color-ink);
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(46, 204, 113, 0.22), 0 1px 0 rgba(17, 24, 31, 0.08);
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 120ms ease;
+}
+
+html[data-button-style="signal-pill"] .btn.btn--lg { font-size: 0.875rem; }
+html[data-button-style="signal-pill"] .btn.btn--sm { font-size: 0.75rem; }
+
+
+html[data-button-style="signal-pill"] .btn::after,
+html[data-button-style="signal-pill"] .btn-outline::after {
+  content: "\2192";
+  top: 50%;
+  right: 1.25rem;
+  width: auto;
+  height: auto;
+  border: 0;
+  font-size: 1.05em;
+  font-weight: 600;
+  line-height: 1;
+  transform: translateY(-50%);
+  transition: transform 180ms ease;
+}
+
+html[data-button-style="signal-pill"] .btn.btn--lg::after { right: 1.5rem; }
+html[data-button-style="signal-pill"] .btn.btn--sm::after { right: 1rem; }
+
+html[data-button-style="signal-pill"] :is(.btn, .btn-outline):is(:hover, :focus-visible)::after {
+  transform: translate(4px, -50%);
+}
+
+html[data-button-style="signal-pill"] :is(.btn:not(.btn-outline), .hero .btn:not(.btn-outline), .band-navy .btn:not(.btn-outline), .site-footer .btn:not(.btn-outline)):is(:hover, :focus-visible) {
+  background-color: var(--color-primary-dark);
+  color: var(--color-ink);
+  box-shadow: 0 10px 24px rgba(46, 204, 113, 0.28), 0 2px 0 rgba(17, 24, 31, 0.08);
+  transform: translateY(-2px);
+}
+
+html[data-button-style="signal-pill"] :is(.btn:not(.btn-outline), .hero .btn:not(.btn-outline), .band-navy .btn:not(.btn-outline), .site-footer .btn:not(.btn-outline)):active {
+  background-color: var(--color-primary-dark);
+  color: var(--color-ink);
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.22), 0 1px 0 rgba(17, 24, 31, 0.08);
+  transform: translateY(0);
+}
+
+html[data-button-style="signal-pill"] :is(.hero, .band-navy, .site-footer) .btn {
+  --fm-ring: #fff;
+}
+
+
+html[data-button-style="signal-pill"] .btn-outline,
+html[data-button-style="signal-pill"] .hero .btn-outline,
+html[data-button-style="signal-pill"] .band-navy .btn-outline,
+html[data-button-style="signal-pill"] .site-footer .btn-outline {
+  --fm-bg: transparent;
+  --fm-bg-hover: var(--color-primary-dark);
+  background-color: transparent;
+  border: 2px solid currentColor;
+  box-shadow: none;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 120ms ease;
+}
+
+html[data-button-style="signal-pill"] :is(.btn-outline, .hero .btn-outline, .band-navy .btn-outline, .site-footer .btn-outline):is(:hover, :focus-visible, :active) {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-ink);
+}
+
+html[data-button-style="signal-pill"] .nav-toggle {
+  min-height: 44px;
+  padding: 0 1.125rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+html[data-button-style="signal-pill"] .nav-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-ink);
+}
+
+html[data-button-style="signal-pill"] .search-placeholder {
+  min-height: 52px;
+  padding: 0 1.25rem;
+  border: 2px solid rgba(17, 24, 31, 0.18);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+}
+
+html[data-button-style="signal-pill"] .search-placeholder:is(:hover, :focus-visible) {
+  border-color: var(--color-primary);
+  background-color: rgba(46, 204, 113, 0.08);
+  color: var(--color-ink);
+}
+
+
+/* ---------- Hover Rule (last direction) ---------- */
+
+:root[data-button-style="hover-rule"] .btn,
+:root[data-button-style="hover-rule"] .btn-outline,
+:root[data-button-style="hover-rule"] .nav-toggle,
+:root[data-button-style="hover-rule"] .search-placeholder {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+:root[data-button-style="hover-rule"] .btn {
+  background-image: none;
+  background-size: auto;
+}
+
+:root[data-button-style="hover-rule"] .search-placeholder {
+  border-bottom-color: transparent;
+}
+
+:root[data-button-style="hover-rule"] .btn::before,
+:root[data-button-style="hover-rule"] .btn-outline::before,
+:root[data-button-style="hover-rule"] .nav-toggle::before,
+:root[data-button-style="hover-rule"] .search-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  pointer-events: none;
+  background-color: #187a45;
+  background-image: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: left bottom;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.2, 0.65, 0.25, 1);
+}
+
+:root[data-button-style="hover-rule"] :is(.btn, .btn-outline, .nav-toggle, .search-placeholder):is(:hover, :focus-visible, :active)::before {
+  inset: auto 0 0 0;
+  transform: scaleX(1);
+}
+
+:root[data-button-style="hover-rule"] .nav-toggle[aria-expanded="true"]::before {
+  inset: auto 0 0 0;
+  transform: scaleX(1);
+}
+
+
+/* ---------- Developer panel ---------- */
+
+.btn-dev[hidden] {
+  display: none !important;
+}
+
+.btn-dev {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 1000;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: #11181f;
+  color: #fff;
+  box-shadow: 0 18px 50px rgba(17, 24, 31, 0.35);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.btn-dev__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.btn-dev__eyebrow {
+  display: block;
+  margin-bottom: 0.125rem;
+  color: #2ecc71;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.btn-dev__title {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.btn-dev__close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.btn-dev__close:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+
+.btn-dev__options {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+
+.btn-dev__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.btn-dev__option:hover {
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.btn-dev__option:has(input:checked) {
+  border-color: #2ecc71;
+  background: rgba(46, 204, 113, 0.12);
+}
+
+.btn-dev__option:has(input:focus-visible) {
+  outline: 2px solid #2ecc71;
+  outline-offset: 2px;
+}
+
+.btn-dev__option input {
+  flex: none;
+  margin: 0.2rem 0 0;
+  accent-color: #2ecc71;
+}
+
+.btn-dev__copy {
+  display: block;
+}
+
+.btn-dev__copy strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.btn-dev__copy span {
+  display: block;
+  margin-top: 0.125rem;
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 0.75rem;
+}
+
+.btn-dev__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.875rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 0.6875rem;
+}
+
+.btn-dev__exit {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #2ecc71;
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.btn-dev__exit:hover {
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .btn-dev {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    width: auto;
+  }
+}
+
+
+/* Live default publishing controls */
+.btn-dev {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+.btn-dev [hidden] {
+  display: none !important;
+}
+
+.btn-dev__live {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.875rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-dev__live-label {
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.btn-dev__live-value {
+  color: #2ecc71;
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.btn-dev__publish {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-dev__publish-copy {
+  margin: 0 0 0.625rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.btn-dev__publish-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border: 1px solid #2ecc71;
+  border-radius: 4px;
+  background: #2ecc71;
+  color: #11181f;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-dev__publish-btn:hover {
+  background: #27ae60;
+  border-color: #27ae60;
+}
+
+.btn-dev__publish-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn-dev__publish-btn:focus-visible,
+.btn-dev__cancel:focus-visible,
+.btn-dev__key:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.btn-dev__confirm {
+  margin-top: 0.625rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.btn-dev__confirm-copy {
+  margin: 0 0 0.625rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.btn-dev__key {
+  display: block;
+  width: 100%;
+  min-height: 38px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.24);
+  color: #fff;
+  font: inherit;
+  font-size: 0.8125rem;
+}
+
+.btn-dev__key::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.btn-dev__confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+}
+
+.btn-dev__cancel {
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-dev__cancel:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-dev__status {
+  margin: 0.5rem 0 0;
+  min-height: 1em;
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.btn-dev__status[data-tone="error"] {
+  color: #ff8a8a;
+}
+
+.btn-dev__status[data-tone="success"] {
+  color: #2ecc71;
+}

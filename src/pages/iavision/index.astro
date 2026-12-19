@@ -1,15 +1,122 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+// T5 — IAVISION blog index (spec §8.3). Intro + Marie Curie pull-quote VERBATIM,
+// STEM Hub promo band (M-21 live copy; owner-verification note in DECISIONS.md),
+// Pagefind search lazily mounted on first interaction (§11.1, e2e S-01).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { sortPosts, formatPostDate, postSlug } from "../../data/posts";
+import NewsletterEmbed from "../../components/NewsletterEmbed.astro";
+
+const posts = sortPosts(
+  (await getCollection("posts")).filter((post) => !post.data.draft),
+);
 ---
 
-<BaseLayout title="IAVision – IA LABS">
-  <section class="section">
-    <div class="container">
-      <h1>IAVision</h1>
-      <p class="stub-note">
-        T1 shell — blog index with Pagefind search, post cards, and sidebar
-        (§8.3) is built in task T5.
-      </p>
-    </div>
-  </section>
+<BaseLayout
+  title="IAVision – IA LABS"
+>
+  <div data-pagefind-body>
+    <section class="section">
+      <div class="container">
+        <h1>IAVision</h1>
+        <p class="intro">
+          Welcome to our knowledge portal IAVISION, take a look around and find your interest.
+        </p>
+        <blockquote class="pull-quote">
+          Nothing in life is to be feared, it is only to be understood. — Marie Curie
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section band-navy promo-band" aria-labelledby="promo-heading">
+      <div class="container">
+        <p class="promo-eyebrow">iA LABS STEM Hub: Play • Learn • Explore</p>
+        <h2 id="promo-heading">START LEARNING TODAY!</h2>
+        <p class="promo-copy">
+          Join thousands of learners exploring hands-on STEAM education. From coding fundamentals to advanced engineering projects, discover interactive courses designed to ignite your curiosity and build real-world skills.
+        </p>
+        <a class="btn btn--lg" href="/courses/">Start Learning Free</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container blog-layout">
+        <div class="posts-col">
+          <div id="search" class="search-shell">
+            <button type="button" class="search-placeholder" data-search-trigger>
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+              <span>Search articles&hellip;</span>
+            </button>
+          </div>
+          <div class="posts-list">
+            {posts.map((post) => (
+              <article class="post-card" data-post>
+                <a class="post-card-link" href={`/iavision/${postSlug(post.id)}/`}>
+                  <img
+                    class="post-thumb"
+                    src={post.data.hero.src}
+                    width={post.data.hero.width}
+                    height={post.data.hero.height}
+                    alt={post.data.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <h2>{post.data.title}</h2>
+                </a>
+                <p class="excerpt">{post.data.excerpt}</p>
+                <p class="card-meta">
+                  <time datetime={post.data.date.toISOString()}>
+                    {formatPostDate(post.data.date)}
+                  </time>
+                  <span class="category" data-category={post.data.category}>
+                    {post.data.category}
+                  </span>
+                </p>
+                <p class="byline">Written by {post.data.author}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <aside class="sidebar" aria-label="Blog sidebar">
+          <div class="subscribe newsletter">
+            <h2>Subscribe</h2>
+            <p>
+              Sign up for a weekly newsletter with the latest blog posts and exclusive content. In your inbox every update!
+            </p>
+            <NewsletterEmbed />
+          </div>
+          <nav class="sidebar-links" aria-label="More from iA LABS">
+            <a href="/info/">Contact</a>
+          </nav>
+        </aside>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
+
+<script>
+  const shell = document.getElementById("search")!;
+  let searchStarted = false;
+  const startSearch = () => {
+    if (searchStarted) return;
+    searchStarted = true;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "/pagefind/pagefind-ui.css";
+    document.head.appendChild(css);
+    const script = document.createElement("script");
+    script.src = "/pagefind/pagefind-ui.js";
+    script.onload = () => {
+      const factory = (window as unknown as { PagefindUI?: new (options: object) => unknown }).PagefindUI;
+      if (!factory) return;
+      shell.innerHTML = "";
+      new factory({ element: "#search", showSubResults: true });
+      shell.querySelector("input")?.focus();
+    };
+    document.head.appendChild(script);
+  };
+  shell.addEventListener("focusin", startSearch);
+  shell.addEventListener("click", startSearch);
+  shell.addEventListener("touchstart", startSearch, { passive: true });
+</script>

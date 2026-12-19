@@ -1,0 +1,8 @@
+# Event options for the registration form (§10.2). Entries carry a date; entries whose
+# date is before the build day are filtered out by src/data/load.ts, and the form
+# renders the empty state instead of the select when none remain. The owner edits
+# this file, not the markup (Open Question Q1).
+events:
+  e1:
+    name: "FANTASTIC FIFTH WARD CHALLENGE – APRIL 12, 2024"
+    date: 2024-04-12

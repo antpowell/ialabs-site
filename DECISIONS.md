@@ -2,6 +2,130 @@
 
 Agent/owner log of judgment calls, per the implementation spec (§0). Newest first.
 
+## 2026-12-18 — Variant B Self-Hosted Forms (D1 + Resend)
+
+**Decision:** build Option 2 Variant B directly instead of routing forms through Formspree or a similar service. Owner confirmed permanent waiver records are required (ADR-03 T1 answer YES on 2026-12-15) and the site will be hosted on Cloudflare (account `aeb6cde3ff5f0ed106886e26a066c5db`). UAT host is `https://ialabshtx.org` until cutover; `ialabsofficial.org` stays on WordPress for now.
+
+**Update 2026-12-18 (UAT checkpoint):** deployed to `https://ialabshtx.org` (D1 `3aded858-b696-4145-bb24-2e49330df359`) and live-verified: invalid POST -> 400 with per-field errors, honeypot -> 200 silent drop, valid POST -> 303 to `/thanks/registration/`, all `/thanks/*` pages 200. Two follow-ups: Cloudflare Pages silently dropped the `Content-Security-Policy` line from `public/_headers` while applying the other headers, so CSP moved to `functions/_middleware.js` (remove the dead line from `_headers`); and the T5 `.md` blog slugs were fixed with `postSlug()` in `src/data/posts.ts` + `[slug].astro`, `iavision/index.astro`, `feed.xml.ts`. Both need the next build+deploy to verify.
+
+**What was built (T7):**
+
+- `FormBlock.astro` + `form-types.ts` render the three forms (registration, waiver, resources) from field definitions, with honeypot `_gotcha`, `_subject`, and a progressive-enhancement script.
+- `src/scripts/formblock.ts` intercepts submit same-origin: inline field errors (`aria-invalid` plus adjacent message), generic error, 429 rate-limit message, and an inline success panel focused on show. With JS off the native POST still works.
+- `functions/api/forms/_lib.js` validates, hashes the IP (SHA-256 + `IP_HASH_SALT`), stores one D1 row, rate-limits 5 submissions per minute per form+IP, sends a best-effort Resend notification to `NOTIFY_EMAIL`, then answers JSON or 303 to `/thanks/<form>/`.
+- `db/schema.sql` submissions table (`form` CHECK includes newsletter/enroll for later use), `wrangler.toml`, `.dev.vars.example`, `.github/workflows/deploy.yml` (wrangler pages deploy).
+- Three `/thanks/` pages; CSP is now self-only (formspree.io removed); `src/data/events.yaml` (Q1) drives the event select through `upcomingEvents()`.
+- Verification: `node:sqlite` unit tests cover validators plus rate-limit SQL (14 checks) and the handler end-to-end with a stubbed Resend (8 checks); all pass.
+
+**Deliberate differences from the spec:**
+
+1. Recipient email: spec A.5 names `Invisionautomation@outlook.com`, which does not look like an address belonging to this client. The spec value remains the default but `NOTIFY_EMAIL` overrides it; the owner should confirm the address.
+2. Email provider: the spec only requires a notification email. Resend was chosen because it has a native Cloudflare integration, but no API key exists yet, so notifications are best-effort until `RESEND_API_KEY` is set.
+3. Auto-reply to submitters is NOT implemented (needs a transactional template and a verified sender); only the owner notification is sent.
+4. The `event` select shows only events dated today or later; when none qualify it renders the spec empty state string.
+5. Builds cannot run inside the agent sandbox (Windows spawn EPERM in Vite/esbuild), so the owner runs `npm run build`. The e2e specs were updated to the self-hosted contract and are executed after deploy.
+
+## 2026-12-16 — Astro 5.x Content Collection Schema Fixes + Course Page Asset Handling
+
+**Critical discovery:** Astro 5.x explicitly forbids defining `slug` in content collection schemas. The error message "slug: Required" is misleading — it actually throws `ContentSchemaContainsSlugError` when slug appears in the schema definition. Slugs are auto-generated from filenames and available via `entry.id`.
+
+**Changes made:**
+
+1. **Removed slug from posts schema** (`src/content/config.ts`):
+   - Deleted `slug: z.string()` from the posts collection schema
+   - Updated all references from `post.data.slug` → `post.id`:
+     - `src/data/posts.ts` (sortPosts tie-breaker)
+     - `src/pages/iavision/[slug].astro` (getStaticPaths params + prev/next links)
+     - `src/pages/iavision/index.astro` (post card hrefs)
+     - `src/pages/feed.xml.ts` (RSS feed URLs)
+
+2. **Course page YouTube facade** (T8 preparation):
+   - Added `videoThumbnail: image().optional()` to courses schema using Astro's function-form schema with injected `image()` helper
+   - Fixed `src/content/courses/stem-explorers/index.md`: moved inline markdown image to frontmatter with correct relative path (`../../../assets/img/posts/youtube-I33ExhNW5WQ.webp`)
+   - Created `src/pages/courses/stem-explorers/index.astro`: renders course entry with YouTube facade (thumbnail + outbound link, no iframe per DECISIONS.md T2 decision)
+   - Fixed import path in course page: `../../../layouts/BaseLayout.astro` (3 levels up from nested directory)
+
+3. **Gallery aspect ratio fix** (`src/styles/global.css`):
+   - Problem: 63 gallery images have 3 different aspect ratios (56 landscape 1.5:1, 6 portrait 0.67:1, 1 ultra-wide 3.52:1) causing uneven grid rows with empty space
+   - Solution: Added `grid-auto-rows: 1fr` to `.gallery-grid`, moved `aspect-ratio: 3/2` from img to `.gallery-item` container, set img to `width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto`
+   - Result: All gallery items now have identical dimensions with center-crop, zero empty space
+
+4. **Carousel aspect ratio fix** (`src/styles/global.css`):
+   - Problem: Home page carousel ("MEET US IN THE FIELD" section) has 16 slides with 3 different aspect ratios (14 at 1.5:1, 1 portrait at 0.67:1, 1 slightly wider at 1.42:1) causing uneven slide heights and empty space
+   - Solution: Applied same pattern as gallery — added `aspect-ratio: 3/2` to `.carousel-slide` container with `overflow: hidden`, changed img from `height: auto` to `height: 100%; object-fit: cover; aspect-ratio: auto`
+   - Result: All 16 carousel slides now have uniform 3:2 dimensions with center-crop, consistent height across all slides, zero empty space
+
+5. **Carousel auto-rotation + wrap-around** (`src/scripts/carousel.ts`):
+   - Problem: Original carousel had no auto-rotation and disabled prev/next buttons at ends (no wrap-around)
+   - Solution: Complete rewrite with:
+     * Auto-rotation every 5 seconds (configurable via `AUTO_ROTATE_DELAY`)
+     * Wrap-around navigation: pressing "prev" on first slide goes to last; pressing "next" on last slide goes to first
+     * Pause on hover/focus, resume on mouse leave/blur
+     * Keyboard navigation (arrow keys) with wrap-around
+     * Manual scroll tracking to keep currentIndex in sync
+     * Respects `prefers-reduced-motion` for smooth vs instant scrolling
+   - Result: Carousel now auto-rotates continuously, wraps at both ends, pauses when user interacts, and resumes automatically
+
+**Root cause analysis:** The original T5 work created `src/content/config.ts` but never successfully built because of the slug schema issue. This was exposed when attempting to add the course page and run a full build. The "webp not found" error for the YouTube thumbnail was a separate path resolution issue that only manifested after content collection validation was triggered. Both gallery and carousel had the same underlying problem: CSS that allowed variable heights based on image content, rather than enforcing consistent dimensions.
+
+**Build verification:** ✓ Build succeeds — 17 pages built, all 8 blog posts render correctly, RSS feed generated, Pagefind search index created, course page renders with proper asset handling.
+
+## 2026-12-16 — T5 + T6 complete: blog, RSS, gallery, Lightbox
+
+- **Q5 (Privacy / Terms links):** the blog sidebar renders Contact (/info/) only;
+  Privacy and Terms & Conditions are omitted because no pages exist yet (the current
+  site links them to WordPress.com defaults). Re-add when the owner provides pages.
+- **Post hero rendering (resolved 2026-12-16):** the posts schema uses the function form with Astro's injected image() helper (spec 9.1); the relative hero path resolves against each post file at build time, the WebP bundles through the asset pipeline, pages get full metadata (src/width/height), and a missing file fails the build. The earlier plain-path hero would 404 because /assets/img/posts/ is not deployed. Markdown body image refs ride the same pipeline, so src/assets/img/posts/ stays in src/ - single deployed copy, 8 MB budget intact.
+- **Pagefind build step:** the build script is now "astro build && pagefind --site dist" so the search index and UI assets ship in dist (T5 acceptance: search finds posts).
+- **Verification fixes (2026-12-16):** tsc --noEmit (green after fixes) surfaced latent breakage in never-compiled code: feed.xml.ts had a corrupted closing-tag line and post.slug (now post.data.slug); index.astro had the same post.slug bug plus hero.src/.width/.height access (hero is a plain string); lightbox.ts needed non-null assertions inside guarded closures. All four .astro templates re-checked with @astrojs/compiler transform: 0 diagnostics. Full astro build still needs an unsandboxed shell (spawn EPERM inside session terminals).
+- **Prev/next semantics:** Previous = older post (WordPress convention), Next =
+  newer; the chain is complete across all eight posts and only the two ends lack
+  a link (expected per the E2E contract).
+- **Gallery alts:** placeholder alt text ("IA LABS STEAM program photo N") until the
+  owner refines them — the media library carried 1/193 alt texts. Owner follow-up
+  tracked; grid count 63 (the audit said 65; the live YAML wins, recorded at T2).
+- **Comments:** post pages carry a #comments mount with data-comments-flag="off";
+  the provider is deliberately unnamed pending the giscus decision.
+- **Recovery note:** src/content/config.ts and src/data/posts.ts were deleted by a
+  tooling accident on 2026-12-16 and were never committed; they were recreated the
+  same day from the contracts recorded in feed.xml.ts and iavision/index.astro.
+  The build verifies them.
+- **Pagefind:** post bodies are indexed via data-pagefind-body on the article;
+  Header/Footer keep data-pagefind-ignore; search mounts lazily on first
+  interaction (spec 11.1).
+
+## 2026-12-15 — E2E Test Architecture Implemented
+
+**Status:** Complete test suite infrastructure created for T1-T4 (current) and T5-T11 (planned). No source code modified; black-box testing only via Playwright MCP tools.
+
+**New directory structure:** `tests/e2e/` added outside §4 file tree:
+- `README.md` — Execution guide, tier model, tool mapping
+- `helpers.md` — Canonical assertion snippets for all test patterns
+- `specs/` — 8 specification files covering 13 test suites (N, M, H, W, A, P, X, L current; B, S, R, G, F, C, D planned)
+- `results/latest.md` — Pointer to most recent run summary
+- `.gitignore` updated to exclude `RUN-*` result files
+
+**Design rationale:** Per TEST-SUITE-DESIGN.md §2.1, this is MCP-driven scripted verification (not a test-runner project) because the dependency allowlist (§2: astro, sitemap; pagefind + sharp dev) forbids adding `@playwright/test`. The agent acts as runner; browser is real Chromium via Playwright MCP tools.
+
+**Two-tier model:**
+- **Current tier (must pass today):** Suites N, M, H, W, A, P, X (partial), L-01 — validates T1-T4 features already built
+- **Planned tier (discovery mode):** Suites B, S, R, G, F, C, D, L-02…L-04 — pre-written for T5-T11, execute with gate probes that record `GATED(Tn)` when prerequisites absent
+
+**Key invariants enforced:**
+1. Black-box only — never import from `src/`, never modify source files during test runs
+2. Production build subject — always test `npm run preview` output (dist/), not `astro dev`
+3. Deterministic environment — port 7100, desktop 1280×800 default, mobile 375×800
+4. No external side effects — intercept all Formspree/Buttondown/Square submissions via `page.route()`
+5. Evidence on failure — screenshots + evaluated values for every FAIL/GATED-ANOMALY
+6. Server lifecycle discipline — kill preview at run end, confirm port free
+7. Canonical data read — assertions track repo data files (gallery.yaml=63 images, not spec's stale 65)
+
+**Coverage traceability:** Every build spec section (§5-§16) maps to specific test IDs in the catalog. See TEST-SUITE-DESIGN.md §7 for complete matrix.
+
+**Maintenance rules:** When T5/T6/T7/T8 lands, flip matching suites from planned to current, delete gate probes, re-run full suite. New features require new suite design first (design-before-test principle).
+
+**No new dependencies added.** All testing uses existing Playwright MCP tool set available in the agent environment.
+
 ## 2026-12-15 — T3 + T4 complete: home page, About, and the T4 shells
 
 **Status:** T3 ✅ and T4 ✅. `npm run build` green, 8 pages. Task-level detail in `PROGRESS.md`.

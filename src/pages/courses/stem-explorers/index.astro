@@ -1,0 +1,90 @@
+---
+// T8 - STEM Explorers course detail page. Renders the content collection entry
+// with YouTube facade (thumbnail + outbound link, no iframe per DECISIONS.md).
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getEntry } from "astro:content";
+
+const course = await getEntry("courses", "stem-explorers");
+
+if (!course) {
+  return Astro.redirect("/404");
+}
+
+const { Content } = await course.render();
+---
+
+<BaseLayout title={course.data.title} description={course.data.description}>
+  <section class="section">
+    <div class="container">
+      <h1>{course.data.title}</h1>
+
+      {course.data.videoThumbnail && (
+        <a
+          href="https://www.youtube.com/watch?v=I33ExhNW5WQ"
+          target="_blank"
+          rel="noopener"
+          class="video-facade"
+        >
+          <img
+            src={course.data.videoThumbnail.src}
+            width={course.data.videoThumbnail.width}
+            height={course.data.videoThumbnail.height}
+            alt="Watch the video on YouTube"
+            loading="eager"
+            decoding="async"
+          />
+          <span class="play-overlay" aria-hidden="true">▶</span>
+        </a>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .video-facade {
+    display: block;
+    position: relative;
+    max-width: 640px;
+    margin: 2rem auto;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .video-facade:hover {
+    transform: scale(1.02);
+  }
+
+  .video-facade img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .play-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 48px;
+    background: rgba(255, 0, 0, 0.8);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    pointer-events: none;
+  }
+
+  .prose {
+    max-width: 65ch;
+    margin: 0 auto;
+  }
+</style>

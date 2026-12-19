@@ -117,3 +117,28 @@ export const gallery = parseSimpleYaml(galleryRaw) as unknown as GalleryDoc;
 export const carouselSlides: GalleryEntry[] = Object.keys(gallery.carousel)
   .sort()
   .map((key) => gallery.carousel[key]);
+
+// §10.2 — registration-form event options. Events dated today or later are
+// offered; when none remain the form shows the spec empty state and still
+// accepts submissions. events.yaml is edited by the owner (Q1), not the markup.
+import eventsRaw from "./events.yaml?raw";
+
+export interface EventEntry {
+  id: string;
+  name: string;
+  date: string;
+}
+
+export function upcomingEvents(now: Date = new Date()): EventEntry[] {
+  const doc = parseSimpleYaml(eventsRaw) as unknown as {
+    events?: Record<string, { name?: string; date?: string }>;
+  };
+  const today = now.toISOString().slice(0, 10);
+  return Object.keys(doc.events ?? {})
+    .sort()
+    .map((id) => {
+      const entry = doc.events![id];
+      return { id, name: String(entry.name ?? ""), date: String(entry.date ?? "") };
+    })
+    .filter((entry) => entry.name !== "" && entry.date >= today);
+}

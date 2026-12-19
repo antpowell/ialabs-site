@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Thank you for registering";
+const description = "Your registration for IA LABS was received.";
+---
+
+<BaseLayout title={title + " — IA LABS"} description={description}>
+  <section class="page-intro wrap-sm">
+    <p class="eyebrow">Registration</p>
+    <h1>Thank you for registering</h1>
+    <p class="lead">Your registration was received. If you included an email address, you will get a confirmation from us shortly.</p>
+    <p>Every child gets a chance. See you at the next program.</p>
+    <p><a class="link-arrow" href="/info/">Register another participant &rarr;</a></p>
+    <p><a class="link-arrow" href="/">Back to the home page &rarr;</a></p>
+  </section>
+</BaseLayout>

@@ -1,5 +1,20 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+// /resources/ — STEAM resource lead magnet (§8.7, §10.4).
+// Q6: the download link is supplied by the owner via the
+// PUBLIC_RESOURCES_DOWNLOAD_URL build variable; until it exists the success
+// panel promises an email instead of a direct link.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FormBlock from "../components/FormBlock.astro";
+import type { FormField } from "../components/form-types";
+
+const env = import.meta.env as Record<string, string | undefined>;
+const downloadUrl = env.PUBLIC_RESOURCES_DOWNLOAD_URL || undefined;
+
+const fields: FormField[] = [
+  { name: "name", label: "Name", maxlength: 120, autocomplete: "name" },
+  { name: "email", label: "Email", type: "email", required: true, maxlength: 254, autocomplete: "email" },
+  { name: "steam_interest", label: "STEAM Interest", maxlength: 200 },
+];
 ---
 
 <BaseLayout title="Resources – IA LABS">
@@ -7,9 +22,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container">
       <h1>Resources</h1>
       <p class="lead">Get your FREE STEAM Resources</p>
-      <p class="stub-note">
-        T4 shell — the resources lead-capture form (FormBlock, §10.4) lands in T7.
-      </p>
+      <FormBlock
+        formKey="resources"
+        fields={fields}
+        submitLabel="Yes, Please"
+        successMessage="Thank you for your response. ✨"
+        subject="IA LABS — STEAM resource pack"
+        downloadUrl={downloadUrl}
+      />
     </div>
   </section>
 </BaseLayout>

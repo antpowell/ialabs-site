@@ -1,0 +1,272 @@
+/* ==========================================================================
+   Focus Marks buttons
+   One action language for every button: a plate or a label with four
+   registration marks that snap in on hover/focus; primary buttons add
+   a 2px scan bar. No pip before the label.
+   ========================================================================== */
+
+.btn,
+.btn-outline,
+.nav-toggle,
+.search-placeholder {
+  --fm-mark-len: 10px;
+  --fm-mark-w: 2px;
+  --fm-mark-open: 6px;
+  --fm-mark-lock: 1px;
+  --fm-dur: 180ms;
+  --fm-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fm-bg: transparent;
+  --fm-bg-hover: transparent;
+  --fm-fg: var(--color-ink);
+  --fm-mark: var(--color-ink);
+  --fm-scan: var(--color-primary);
+  --fm-ring: var(--color-ink);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0 2.75rem 0 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--fm-bg);
+  background-image: none;
+  color: var(--fm-fg);
+  font-family: var(--font-head);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-align: left;
+  text-decoration: none;
+  text-transform: none;
+  white-space: normal;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color var(--fm-dur) var(--fm-ease), color var(--fm-dur) var(--fm-ease), background-size var(--fm-dur) var(--fm-ease), transform 90ms ease;
+}
+
+.btn::before,
+.btn-outline::before,
+.nav-toggle::before,
+.search-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--fm-mark-open) * -1);
+  pointer-events: none;
+  background-image: linear-gradient(var(--fm-mark), var(--fm-mark)), linear-gradient(var(--fm-mark), var(--fm-mark)), linear-gradient(var(--fm-mark), var(--fm-mark)), linear-gradient(var(--fm-mark), var(--fm-mark)), linear-gradient(var(--fm-mark), var(--fm-mark)), linear-gradient(var(--fm-mark), var(--fm-mark)), linear-gradient(var(--fm-mark), var(--fm-mark)), linear-gradient(var(--fm-mark), var(--fm-mark));
+  background-repeat: no-repeat;
+  background-size: var(--fm-mark-len) var(--fm-mark-w), var(--fm-mark-w) var(--fm-mark-len), var(--fm-mark-len) var(--fm-mark-w), var(--fm-mark-w) var(--fm-mark-len), var(--fm-mark-len) var(--fm-mark-w), var(--fm-mark-w) var(--fm-mark-len), var(--fm-mark-len) var(--fm-mark-w), var(--fm-mark-w) var(--fm-mark-len);
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  transition: inset var(--fm-dur) var(--fm-ease);
+}
+
+.btn::after,
+.btn-outline::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+  transition: transform var(--fm-dur) var(--fm-ease);
+}
+
+.btn {
+  --fm-bg: var(--color-ink);
+  --fm-bg-hover: #1b2732;
+  --fm-fg: #fff;
+  --fm-mark: var(--color-primary-action);
+  --fm-scan: var(--color-primary);
+  --fm-ring: var(--color-ink);
+  background-image: linear-gradient(var(--fm-scan), var(--fm-scan));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 2px;
+}
+
+.btn-outline {
+  --fm-bg: transparent;
+  --fm-bg-hover: rgba(17, 24, 31, 0.06);
+  --fm-fg: var(--color-ink);
+  --fm-mark: var(--color-ink);
+  --fm-ring: var(--color-ink);
+  background-image: none;
+  background-size: auto;
+}
+
+.hero .btn:not(.btn-outline),
+.band-navy .btn:not(.btn-outline),
+.site-footer .btn:not(.btn-outline) {
+  --fm-bg: var(--color-primary);
+  --fm-bg-hover: #3ad77f;
+  --fm-fg: var(--color-ink);
+  --fm-mark: #fff;
+  --fm-scan: var(--color-ink);
+  --fm-ring: var(--color-primary);
+}
+
+.hero .btn-outline,
+.band-navy .btn-outline,
+.site-footer .btn-outline {
+  --fm-bg: transparent;
+  --fm-bg-hover: rgba(255, 255, 255, 0.09);
+  --fm-fg: #fff;
+  --fm-mark: #fff;
+  --fm-ring: var(--color-primary);
+}
+
+.btn--lg {
+  min-height: 56px;
+  padding: 0 3rem 0 1.875rem;
+  font-size: 1rem;
+  --fm-mark-len: 12px;
+  --fm-mark-open: 7px;
+}
+
+.btn--sm {
+  min-height: 44px;
+  padding: 0 2.25rem 0 1.125rem;
+  font-size: 0.875rem;
+  --fm-mark-len: 8px;
+  --fm-mark-open: 5px;
+}
+
+.btn--lg::after {
+  right: 1.5rem;
+  width: 9px;
+  height: 9px;
+}
+
+.btn--sm::after {
+  right: 1rem;
+  width: 7px;
+  height: 7px;
+}
+
+.btn:hover,
+.btn:focus-visible,
+.btn-outline:hover,
+.btn-outline:focus-visible,
+.nav-toggle:hover,
+.nav-toggle:focus-visible,
+.nav-toggle[aria-expanded="true"],
+.search-placeholder:hover,
+.search-placeholder:focus-visible {
+  background-color: var(--fm-bg-hover);
+  color: var(--fm-fg);
+}
+
+.btn:not(.btn-outline):hover,
+.btn:not(.btn-outline):focus-visible,
+.btn:not(.btn-outline):active {
+  background-size: 100% 2px;
+}
+
+.btn:hover::before,
+.btn:focus-visible::before,
+.btn-outline:hover::before,
+.btn-outline:focus-visible::before,
+.nav-toggle:hover::before,
+.nav-toggle:focus-visible::before,
+.nav-toggle[aria-expanded="true"]::before,
+.search-placeholder:hover::before,
+.search-placeholder:focus-visible::before {
+  inset: calc(var(--fm-mark-lock) * -1);
+}
+
+.btn:active::before,
+.btn-outline:active::before,
+.nav-toggle:active::before,
+.search-placeholder:active::before {
+  inset: 0;
+}
+
+.btn:hover::after,
+.btn:focus-visible::after,
+.btn-outline:hover::after,
+.btn-outline:focus-visible::after {
+  transform: translate(3px, -50%) rotate(45deg);
+}
+
+.btn:focus-visible,
+.btn-outline:focus-visible,
+.nav-toggle:focus-visible,
+.search-placeholder:focus-visible {
+  outline: 2px solid var(--fm-ring);
+  outline-offset: 4px;
+}
+
+.search-placeholder {
+  --fm-bg: transparent;
+  --fm-bg-hover: rgba(17, 24, 31, 0.04);
+  --fm-fg: var(--color-ink);
+  --fm-mark: var(--color-ink);
+  --fm-ring: var(--color-primary-action);
+  --fm-mark-len: 12px;
+  --fm-mark-open: 7px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 1rem;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgba(17, 24, 31, 0.18);
+  background-color: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.search-placeholder .search-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.search-placeholder:hover,
+.search-placeholder:focus-visible {
+  border-bottom-color: var(--color-primary-action);
+}
+
+.nav-toggle {
+  --fm-bg: transparent;
+  --fm-bg-hover: rgba(17, 24, 31, 0.06);
+  --fm-fg: var(--color-ink);
+  --fm-mark: var(--color-ink);
+  --fm-ring: var(--color-ink);
+  --fm-mark-len: 8px;
+  --fm-mark-open: 5px;
+  display: none;
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 1.125rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+}
+
+.btn:active,
+.btn-outline:active,
+.nav-toggle:active,
+.search-placeholder:active {
+  transform: translateY(1px);
+}

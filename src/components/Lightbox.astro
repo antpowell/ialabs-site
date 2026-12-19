@@ -1,0 +1,20 @@
+---
+// T6 — Lightbox viewer shell (spec §8.5). Markup only; behavior lives in
+// src/scripts/lightbox.ts (vanilla JS per §2). Esc closes, arrow keys navigate,
+// Tab is trapped inside the dialog.
+---
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden data-lightbox-overlay>
+  <div class="lightbox-backdrop" data-lightbox-close></div>
+  <figure class="lightbox-figure">
+    <img class="lightbox-img" src="" alt="" data-lightbox-img />
+    <figcaption class="lightbox-caption" data-lightbox-caption></figcaption>
+  </figure>
+  <button type="button" class="lightbox-btn lightbox-close" data-lightbox-close aria-label="Close viewer">×</button>
+  <button type="button" class="lightbox-btn lightbox-prev" data-lightbox-prev aria-label="Previous photo">‹</button>
+  <button type="button" class="lightbox-btn lightbox-next" data-lightbox-next aria-label="Next photo">›</button>
+</div>
+
+<script>
+  import "../scripts/lightbox";
+</script>

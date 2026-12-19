@@ -1,0 +1,45 @@
+<aside class="btn-dev" id="button-dev" hidden aria-label="Button developer mode">
+  <div class="btn-dev__head">
+    <div>
+      <span class="btn-dev__eyebrow">Developer mode</span>
+      <strong class="btn-dev__title">Button direction</strong>
+    </div>
+    <button class="btn-dev__close" type="button" data-dev-close aria-label="Hide developer panel" title="Hide panel (Alt+Shift+B reopens)">&times;</button>
+  </div>
+  <div class="btn-dev__options" role="radiogroup" aria-label="Button direction">
+    <label class="btn-dev__option">
+      <input type="radio" name="button-direction" value="signal-pill" />
+      <span class="btn-dev__copy"><strong>Pick A</strong><span>Signal Pill &middot; pill, shadow, lift</span></span>
+    </label>
+    <label class="btn-dev__option">
+      <input type="radio" name="button-direction" value="focus-marks" checked />
+      <span class="btn-dev__copy"><strong>Final direction</strong><span>Focus Marks &middot; corner marks, scan bar</span></span>
+    </label>
+    <label class="btn-dev__option">
+      <input type="radio" name="button-direction" value="hover-rule" />
+      <span class="btn-dev__copy"><strong>Last</strong><span>Hover Rule &middot; 8px corners, green line wipe</span></span>
+    </label>
+  </div>
+  <div class="btn-dev__live" aria-live="polite">
+    <span class="btn-dev__live-label" data-dev-live-label>Live default</span>
+    <strong class="btn-dev__live-value" data-dev-live>Final direction (focus-marks) is live</strong>
+  </div>
+  <div class="btn-dev__publish">
+    <p class="btn-dev__publish-copy" data-dev-publish-copy>Set the selected direction as the live default for all visitors.</p>
+    <button class="btn-dev__publish-btn" type="button" data-dev-publish>Set as site default</button>
+    <div class="btn-dev__confirm" data-dev-publish-confirm-wrap hidden>
+      <p class="btn-dev__confirm-copy" data-dev-confirm-copy>This updates the button design for everyone on every page. Enter the publish key to confirm.</p>
+      <input class="btn-dev__key" type="password" data-dev-key autocomplete="off" placeholder="Publish key" aria-label="Publish key" />
+      <div class="btn-dev__confirm-actions">
+        <button class="btn-dev__publish-btn" type="button" data-dev-publish-confirm>Confirm publish</button>
+        <button class="btn-dev__cancel" type="button" data-dev-publish-cancel>Cancel</button>
+      </div>
+    </div>
+    <p class="btn-dev__status" data-dev-publish-status role="status" aria-live="polite"></p>
+  </div>
+  <div class="btn-dev__foot">
+    <span>Preview saved in this browser</span>
+    <button class="btn-dev__exit" type="button" data-dev-exit>Exit dev mode</button>
+  </div>
+</aside>
+
