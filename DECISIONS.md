@@ -2,6 +2,25 @@
 
 Agent/owner log of judgment calls, per the implementation spec (§0). Newest first.
 
+## 2026-12-19 — IAVision CTA spacing, Focus Marks buttons, hidden dev mode, live default
+
+**Context:** owner asked for equal top/bottom padding in the IAVision "Start Learning Free" band, iterated button designs, liked Focus Marks without the starting dot, and asked for a hidden developer mode to switch between Pick A (Signal Pill), Final direction (Focus Marks), and Last (Hover Rule). Final request: set the default from the panel in production so it changes the live button for everyone.
+
+**Decisions:**
+
+1. **IAVision spacing:** keep `.section` on the promo `<section>` so it uses the shared `padding-block: var(--space-section)`; add `.promo-band` optical trimming (last child margin, eyebrow half-leading) so the visible top and bottom gaps match. No one-off pixel padding.
+2. **Button system:** create `src/styles/buttons.css` imported after `global.css`; remove the old pill/outline/nav-toggle/search-placeholder rules from `global.css`. A new base layer avoids the old `background` shorthand resetting the Focus Marks scan-bar `background-size`. Focus Marks is the default: square plate, four gradient corner marks, scan bar, CSS-only trailing arrow; no starting dot/pip. Direction overrides live in `src/styles/button-directions.css` scoped to `html[data-button-style="..."]`.
+3. **Direction contract:** `signal-pill` = Pick A, `focus-marks` = Final direction, `hover-rule` = Last. `focus-marks` remains the default when no setting exists. The Last direction uses 8px corners, no marks, and a 3px `#187a45` rule that sweeps left-to-right on hover/focus.
+4. **Hidden dev mode:** `?dev=buttons` (also `?dev=1`, `?dev=true`, `#dev`) enables it; `?dev=0|off|false` exits; `?style=...` preselects. `Alt+Shift+B` toggles the panel once enabled. Nothing links to it. State lives in localStorage `ia-button-dev`, `ia-button-direction`, `ia-button-dev-panel`. Close keeps the preview; Exit clears dev keys and restores the live/local default.
+5. **Live default for everyone:** store `button_style` in D1 `site_settings`; `functions/api/site/button-style.js` exposes public `GET` and protected `POST` (`Authorization: Bearer <BUTTON_DEV_KEY>`; 503 if the Pages secret is unset, 401 wrong key, 400 invalid style). `functions/_middleware.js` injects `data-button-style` into the HTML `<html>` start tag and marks HTML `Cache-Control: no-store`. The table is in `db/schema.sql` and is auto-created on first write.
+6. **Localhost default:** local/private hostnames read/write `ia-button-local-default` in localStorage and never call the publish API or ask for a key, because Pages secrets are not available to `astro dev`. The panel labels this "Local default" and says no network request is made. This is per-browser, persists across reloads, and is restored by Exit dev mode.
+7. **Panel confirmation:** production publishing is a two-step inline confirm: select direction, choose "Set as default for everyone", enter `BUTTON_DEV_KEY`, then "Confirm live default". The key is only used for that POST and is not persisted. The panel shows the current live style from `/api/site/button-style`.
+8. **Environment:** `.dev.vars` is gitignored and holds a generated local `BUTTON_DEV_KEY`; `.dev.vars.example` documents the placeholder. The production secret must be set separately with `wrangler pages secret put BUTTON_DEV_KEY --project-name=ialabs-site`. No secret is committed.
+
+**Verification:** Node mock-DOM tests passed for the local default flow and the D1 live-default/API/middleware flow; `node --check`, PostCSS parse, and Astro compiler parse passed; temp test files removed. Full `npm run build`/browser E2E is owner-run because the agent sandbox hits `GenerateContentTypesError` → `spawn EPERM`; the latest source is **not built or deployed**.
+
+**Status:** source checkpoint commit `022ab4f` (not pushed; `origin/main` is 1 behind). Project-management docs updated in `Option2/PROGRESS.md`, `HANDOFF-PROMPT.md`, `TECHNICAL-LEARNINGS.md`, and this log.
+
 ## 2026-12-18 — Variant B Self-Hosted Forms (D1 + Resend)
 
 **Decision:** build Option 2 Variant B directly instead of routing forms through Formspree or a similar service. Owner confirmed permanent waiver records are required (ADR-03 T1 answer YES on 2026-12-15) and the site will be hosted on Cloudflare (account `aeb6cde3ff5f0ed106886e26a066c5db`). UAT host is `https://ialabshtx.org` until cutover; `ialabsofficial.org` stays on WordPress for now.
