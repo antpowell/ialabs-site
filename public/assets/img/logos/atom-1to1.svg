@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 168" width="168" height="168" fill="none" role="img" aria-label="IA LABS Atom Icon">
+  <defs>
+    <clipPath id="coreClip">
+      <circle cx="83.5" cy="84" r="27"/>
+    </clipPath>
+    <!-- Clips strictly to the front-right half of the vertical orbit -->
+    <clipPath id="vertFrontClip">
+      <rect x="83" y="54" width="32" height="60"/>
+    </clipPath>
+    <!-- Clips strictly to the front-lower half of the shallow orbit -->
+    <clipPath id="horizFrontClip">
+      <polygon points="52,78 118,98 118,120 52,120"/>
+    </clipPath>
+    <!-- Clips strictly to the upper-right entry segment of the bottom red orb -->
+    <clipPath id="redEntryClip">
+      <polygon points="84.5,144 95,144 95,152 86.2,157.5 83.2,155.8"/>
+    </clipPath>
+    <!-- Clips strictly to the bottom-right entry segment of the top-right green orb -->
+    <clipPath id="greenTrEntryClip">
+      <rect x="148" y="28" width="12" height="16"/>
+    </clipPath>
+    <!-- Clips strictly to the bottom-right entry segment of the bottom-left green orb -->
+    <clipPath id="greenBlEntryClip">
+      <rect x="20.5" y="144" width="14" height="10"/>
+    </clipPath>
+    <!-- Clips strictly to the center entry segment of the left blue orb -->
+    <clipPath id="blueEntryClip">
+      <rect x="12.5" y="63" width="16" height="14"/>
+    </clipPath>
+    <radialGradient id="blueGrad" cx="35%" cy="28%" r="76%">
+      <stop offset="0%" stop-color="#1486ed"/>
+      <stop offset="68%" stop-color="#076ecb"/>
+      <stop offset="100%" stop-color="#04529d"/>
+    </radialGradient>
+    <radialGradient id="greenGrad" cx="34%" cy="26%" r="76%">
+      <stop offset="0%" stop-color="#62f20f"/>
+      <stop offset="68%" stop-color="#52e309"/>
+      <stop offset="100%" stop-color="#3bb200"/>
+    </radialGradient>
+    <radialGradient id="redGrad" cx="35%" cy="26%" r="76%">
+      <stop offset="0%" stop-color="#f02d44"/>
+      <stop offset="68%" stop-color="#db1e34"/>
+      <stop offset="100%" stop-color="#b11224"/>
+    </radialGradient>
+    <radialGradient id="smallGoldGrad" cx="35%" cy="28%" r="76%">
+      <stop offset="0%" stop-color="#ffcf38"/>
+      <stop offset="70%" stop-color="#f6b11b"/>
+      <stop offset="100%" stop-color="#e3920b"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Back / full orbital rings -->
+  <g stroke="#a97a28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="83" cy="85" rx="73" ry="18.5" transform="rotate(19 83 85)"/>
+    <ellipse cx="84" cy="84" rx="86" ry="26.5" transform="rotate(-44 84 84)"/>
+    <ellipse cx="82.5" cy="89" rx="14.2" ry="68" transform="rotate(-2 82.5 89)"/>
+  </g>
+
+  <!-- Central gold nucleus with crisp 1:1 layered crescent shading -->
+  <g clip-path="url(#coreClip)">
+    <circle cx="83.5" cy="84" r="27" fill="#f9c227"/>
+    <path d="M56 105 C76 108 98 94 102 64 C112 72 114 96 100 109 C84 118 64 115 56 105 Z" fill="#f5aa16"/>
+    <path d="M74 110 C90 107 104 95 107 78 C113 88 109 104 98 110 C89 114 79 113 74 110 Z" fill="#ec980a"/>
+  </g>
+  <circle cx="83.5" cy="84" r="27" stroke="#a97a28" stroke-width="1.2"/>
+
+  <!-- Two orbital ring halves crossing IN FRONT of the central gold nucleus -->
+  <g stroke="#a97a28" stroke-width="2" stroke-linecap="round">
+    <g clip-path="url(#horizFrontClip)">
+      <ellipse cx="83" cy="85" rx="73" ry="18.5" transform="rotate(19 83 85)"/>
+    </g>
+    <g clip-path="url(#vertFrontClip)">
+      <ellipse cx="82.5" cy="89" rx="14.2" ry="68" transform="rotate(-2 82.5 89)"/>
+    </g>
+  </g>
+
+  <!-- Floating upper-left gold sphere -->
+  <circle cx="49.5" cy="32" r="9" fill="url(#smallGoldGrad)" stroke="#a97a28" stroke-width="1.1"/>
+
+  <!-- Left large blue electron -->
+  <circle cx="13" cy="62" r="11.8" fill="url(#blueGrad)" stroke="#a97a28" stroke-width="1.2"/>
+
+  <!-- Lower-right small blue electron -->
+  <circle cx="141.5" cy="133.5" r="6.2" fill="url(#blueGrad)" stroke="#a97a28" stroke-width="1"/>
+
+  <!-- Top-right large green electron -->
+  <circle cx="146.5" cy="25" r="11.2" fill="url(#greenGrad)" stroke="#a97a28" stroke-width="1.2"/>
+
+  <!-- Bottom-left medium green electron -->
+  <circle cx="20" cy="143.5" r="7.8" fill="url(#greenGrad)" stroke="#a97a28" stroke-width="1.1"/>
+
+  <!-- Bottom center red electron -->
+  <circle cx="82.5" cy="154" r="9.2" fill="url(#redGrad)" stroke="#a97a28" stroke-width="1.2"/>
+
+  <!-- Exact foreground ring crossings over the outer electrons -->
+  <g stroke="#a97a28" stroke-width="2" stroke-linecap="round">
+    <!-- Shallow orbit enters front-bottom-right of left blue orb and stops at center -->
+    <g clip-path="url(#blueEntryClip)">
+      <ellipse cx="83" cy="85" rx="73" ry="18.5" transform="rotate(19 83 85)"/>
+    </g>
+    <!-- Diagonal orbit enters front-bottom of top-right green orb and stops inside -->
+    <g clip-path="url(#greenTrEntryClip)">
+      <ellipse cx="84" cy="84" rx="86" ry="26.5" transform="rotate(-44 84 84)"/>
+    </g>
+    <!-- Diagonal orbit enters front-bottom-right of bottom-left green orb and stops inside -->
+    <g clip-path="url(#greenBlEntryClip)">
+      <ellipse cx="84" cy="84" rx="86" ry="26.5" transform="rotate(-44 84 84)"/>
+    </g>
+    <!-- Vertical orbit enters front-right of bottom red orb and stops inside -->
+    <g clip-path="url(#redEntryClip)">
+      <ellipse cx="82.5" cy="89" rx="14.2" ry="68" transform="rotate(-2 82.5 89)"/>
+    </g>
+  </g>
+</svg>

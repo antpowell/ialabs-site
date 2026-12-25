@@ -11,6 +11,8 @@ const FROM_EMAIL_DEFAULT = "IA LABS <onboarding@resend.dev>";
 const RATE_LIMIT = 5;
 const RATE_WINDOW_SECONDS = 60;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_USER_AGENT_LEN = 512;
+const MAX_BODY_BYTES = 32768; // 32 KB — well above largest valid form
 
 const SUCCESS_MESSAGE = "Thank you for your response. ✨";
 
@@ -123,7 +125,7 @@ export async function storeRow(env, formKey, payload, ipHash, userAgent) {
   return env.DB.prepare(
     "INSERT INTO submissions (form, payload, ip_hash, user_agent) VALUES (?, ?, ?, ?)",
   )
-    .bind(formKey, JSON.stringify(payload), ipHash, userAgent || "")
+    .bind(formKey, JSON.stringify(payload), ipHash, String(userAgent || "").slice(0, MAX_USER_AGENT_LEN))
     .run();
 }
 
@@ -156,6 +158,20 @@ export async function sendNotification(env, formKey, payload) {
 export async function handleSubmission(formKey, context) {
   const { request, env, waitUntil } = context;
   const spec = VALIDATORS[formKey];
+  const origin = request.headers.get("Origin");
+  if (origin) {
+    try {
+      if (new URL(origin).origin !== new URL(request.url).origin) {
+        return json({ ok: false, message: "Cross-origin submission rejected." }, 403);
+      }
+    } catch {
+      return json({ ok: false, message: "Invalid request origin." }, 403);
+    }
+  }
+  const contentLength = Number(request.headers.get("Content-Length") || "0");
+  if (contentLength > MAX_BODY_BYTES) {
+    return json({ ok: false, message: "Submission payload too large." }, 413);
+  }
   let data;
   try {
     data = await request.formData();
@@ -173,7 +189,12 @@ export async function handleSubmission(formKey, context) {
   if (honeypot !== "") return success();
 
   const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
-  const ipHash = await hashIp(ip, env.IP_HASH_SALT || "");
+  const salt = env.IP_HASH_SALT;
+  if (!salt) {
+    console.error("IP_HASH_SALT is not configured; refusing un-salted IP hash.");
+    return json({ ok: false, message: "Form service is temporarily unavailable." }, 503);
+  }
+  const ipHash = await hashIp(ip, salt);
   if (await rateLimited(env, formKey, ipHash)) {
     return json({ ok: false, message: "Too many submissions - please wait a minute and try again." }, 429);
   }

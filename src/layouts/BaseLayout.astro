@@ -1,10 +1,10 @@
 ---
 import '../styles/global.css';
 import '../styles/buttons.css';
-import '../styles/button-directions.css';
+import '../styles/ui-dev.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import ButtonDevMode from '../components/ButtonDevMode.astro';
+import UIDevMode from '../components/UIDevMode.astro';
 import { site } from '../data/load';
 
 interface Props {
@@ -18,7 +18,7 @@ const beaconToken = import.meta.env.PUBLIC_CF_BEACON;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-button-style="focus-marks">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -47,10 +47,9 @@ const beaconToken = import.meta.env.PUBLIC_CF_BEACON;
       <slot />
     </main>
     <Footer />
-    <ButtonDevMode />
+    <UIDevMode />
 
     <script>
-      import { initButtonDevMode } from '../scripts/button-dev';
       // Global micro-behaviors (§6.1 hamburger, §6.2 build-time year fallback).
       // Kept in one module so a page with a carousel stays within §16's
       // "≤ 2 scripts/page" budget.
@@ -64,7 +63,6 @@ const beaconToken = import.meta.env.PUBLIC_CF_BEACON;
 
       const yearEl = document.getElementById('footer-year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-      initButtonDevMode();
     </script>
   </body>
 </html>

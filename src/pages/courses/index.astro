@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const courses = await getCollection("courses");
+const slugFor = (id: string) => (id.endsWith(".md") ? id.slice(0, -3) : id);
+---
+
+<BaseLayout title="Courses — iA LABS" description="Explore hands-on STEAM courses from iA LABS.">
+  <section class="section">
+    <div class="container">
+      <h1>Courses</h1>
+      <div class="courses-grid">
+        {courses.map((course) => (
+          <article class="course-card">
+            {course.data.videoThumbnail && (
+              <img
+                src={course.data.videoThumbnail.src}
+                width={course.data.videoThumbnail.width}
+                height={course.data.videoThumbnail.height}
+                alt={course.data.title}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            <h2>{course.data.title}</h2>
+            <p>{course.data.description}</p>
+            <p>
+              <a class="btn" href={`/courses/${slugFor(course.id)}/`}>View course</a>
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  .course-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .course-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+</style>

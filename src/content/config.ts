@@ -1,6 +1,6 @@
 // T5 - Content collection schemas for the IAVISION blog and the course stub.
 // The posts schema mirrors the frontmatter shared by all eight extracted
-// posts: title, slug, date, category, excerpt, author, hero (see DECISIONS.md).
+// posts: title, date, category, excerpt, author, hero (see DECISIONS.md).
 // hero uses the image() helper Astro injects into function-form schemas
 // (spec section 9.1). At build time it resolves the relative path against
 // the post file, bundles the WebP through the asset pipeline, and pages

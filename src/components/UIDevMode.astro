@@ -1,0 +1,73 @@
+<aside class="ui-dev" id="ui-dev" hidden aria-label="Developer panel">
+  <div class="ui-dev__head">
+    <div>
+      <span class="ui-dev__eyebrow">Developer mode</span>
+      <strong class="ui-dev__title">Dev panel</strong>
+    </div>
+    <button class="ui-dev__close" type="button" data-dev-close aria-label="Hide developer panel" title="Hide panel (Alt+Shift+B reopens)">&times;</button>
+  </div>
+  <div class="ui-dev__section-head" style="margin-top:0.75rem;">
+    <strong class="ui-dev__subtitle">Button direction</strong>
+    <span>Hover &amp; shape</span>
+  </div>
+  <div class="ui-dev__options" role="radiogroup" aria-label="Button direction">
+    <label class="ui-dev__option">
+      <input type="radio" name="button-direction" value="signal-pill" />
+      <span class="ui-dev__copy"><strong>Pick A</strong><span>Signal Pill &middot; pill, shadow, lift</span></span>
+    </label>
+    <label class="ui-dev__option">
+      <input type="radio" name="button-direction" value="focus-marks" checked />
+      <span class="ui-dev__copy"><strong>Final direction</strong><span>Focus Marks &middot; corner marks, scan bar</span></span>
+    </label>
+    <label class="ui-dev__option">
+      <input type="radio" name="button-direction" value="hover-rule" />
+      <span class="ui-dev__copy"><strong>Last</strong><span>Hover Rule &middot; 8px corners, green line wipe</span></span>
+    </label>
+  </div>
+  <div class="ui-dev__section-head">
+    <strong class="ui-dev__subtitle">Logo preview</strong>
+    <span>Swaps header &amp; hero</span>
+  </div>
+  <div class="ui-dev__options ui-dev__logos" role="radiogroup" aria-label="Logo option">
+    <label class="ui-dev__option ui-dev__logo-opt">
+      <input type="radio" name="logo-option" value="current" checked />
+      <span class="ui-dev__logo-thumb ui-dev__logo-thumb--orig">OG</span>
+      <span class="ui-dev__copy"><strong>Current</strong><span>Original logo.webp</span></span>
+    </label>
+    <label class="ui-dev__option ui-dev__logo-opt">
+      <input type="radio" name="logo-option" value="atom1to1" />
+      <img class="ui-dev__logo-thumb" src="/assets/img/logos/atom-1to1.svg" width="28" height="28" alt="" />
+      <span class="ui-dev__copy"><strong>Original 1:1 SVG</strong><span>Crisp infinite-scale vector</span></span>
+    </label>
+    <label class="ui-dev__option ui-dev__logo-opt">
+      <input type="radio" name="logo-option" value="orbital" />
+      <img class="ui-dev__logo-thumb" src="/assets/img/logos/orbital-mark.svg" width="28" height="28" alt="" />
+      <span class="ui-dev__copy"><strong>1 &middot; Orbital Mark</strong><span>2-orbit atom, emerald core</span></span>
+    </label>
+    <label class="ui-dev__option ui-dev__logo-opt">
+      <input type="radio" name="logo-option" value="bridge" />
+      <img class="ui-dev__logo-thumb" src="/assets/img/logos/bridge-spark.svg" width="28" height="28" alt="" />
+      <span class="ui-dev__copy"><strong>2 &middot; Bridge Spark</strong><span>Arch + spark node</span></span>
+    </label>
+    <label class="ui-dev__option ui-dev__logo-opt">
+      <input type="radio" name="logo-option" value="flask" />
+      <img class="ui-dev__logo-thumb" src="/assets/img/logos/mad-spark-flask.svg" width="28" height="28" alt="" />
+      <span class="ui-dev__copy"><strong>3 &middot; Mad Spark Flask</strong><span>Flask + lightning bolt</span></span>
+    </label>
+    <label class="ui-dev__option ui-dev__logo-opt">
+      <input type="radio" name="logo-option" value="hex" />
+      <img class="ui-dev__logo-thumb" src="/assets/img/logos/hex-core.svg" width="28" height="28" alt="" />
+      <span class="ui-dev__copy"><strong>4 &middot; Hex Core</strong><span>Hex shield + IA monogram</span></span>
+    </label>
+  </div>
+  <div class="ui-dev__foot">
+    <span>Preview only &middot; saved in this browser</span>
+    <button class="ui-dev__exit" type="button" data-dev-exit>Exit dev mode</button>
+  </div>
+</aside>
+
+<script>
+  import { initUIDevMode } from "../scripts/ui-dev";
+  initUIDevMode();
+</script>
+

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node tests/unit/forms-unit.mjs && node tests/unit/forms-handler-unit.mjs && node tests/unit/helpers-unit.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",

@@ -2,16 +2,33 @@
 
 Agent/owner log of judgment calls, per the implementation spec (§0). Newest first.
 
+## 2026-12-25 - Static Focus Marks default, preview-only dev mode, forms hardening
+
+**Context:** the 2026-12-19 checkpoint had shipped a D1-backed live button default, a publish API, and a dev panel that could change the site-wide style. Review of the staged changes showed the publish UI was dead code (the API was removed to preserve static HTML caching) and the CI syntax check only checked the first file.
+
+**Decisions:**
+
+1. **Static default:** `BaseLayout.astro` hardcodes `data-button-style="focus-marks"`. Remove D1 `site_settings` table/seed, `functions/api/site/button-style.js`, `functions/_site-settings.js`, and `BUTTON_DEV_KEY` from `.dev.vars.example`. `_middleware.js` no longer reads D1 or rewrites HTML, so `Cache-Control`, `ETag`, and 304 responses stay static.
+2. **Preview-only dev mode:** the hidden panel switches button direction and logo previews in localStorage only. Remove live-default status, publish button, confirm/key input, status output, and all publish CSS/JS. Footer states "Preview only - saved in this browser"; Exit restores `focus-marks` and the original logo and clears `ia-ui-dev`, `ia-button-direction`, `ia-ui-dev-panel`, `ia-logo-option`.
+3. **Forms hardening:** require same-origin requests, cap bodies at 32 KB, truncate user-agent to 512 chars, require `IP_HASH_SALT` (503 if unset).
+4. **Headers/CSP:** CSP allows Cloudflare Insights and Buttondown form actions; HSTS and Permissions-Policy added.
+5. **CI:** run unit tests and one `node --check` per function file (`functions/_middleware.js`, `functions/api/forms/_lib.js`, `functions/api/forms/[form].js`) before build; wrangler observability/traces enabled.
+6. **Courses:** add `/courses/` index linking course entries.
+
+**Verification:** 33 unit checks pass (`node tests/unit/*.mjs`), `node --check` passes for all checked function files, and a static reference sweep confirms no publish-API or dead-selector references remain. Full `npm run build`/browser E2E remains owner-run (sandbox `spawn EPERM`).
+
 ## 2026-12-19 — IAVision CTA spacing, Focus Marks buttons, hidden dev mode, live default
+
+**Update 2026-12-25:** decisions 5-8 (D1 live default, publish API, BUTTON_DEV_KEY, panel confirmation) are superseded by the 2026-12-25 entry; the dev panel is now preview-only and the site default is static.
 
 **Context:** owner asked for equal top/bottom padding in the IAVision "Start Learning Free" band, iterated button designs, liked Focus Marks without the starting dot, and asked for a hidden developer mode to switch between Pick A (Signal Pill), Final direction (Focus Marks), and Last (Hover Rule). Final request: set the default from the panel in production so it changes the live button for everyone.
 
 **Decisions:**
 
 1. **IAVision spacing:** keep `.section` on the promo `<section>` so it uses the shared `padding-block: var(--space-section)`; add `.promo-band` optical trimming (last child margin, eyebrow half-leading) so the visible top and bottom gaps match. No one-off pixel padding.
-2. **Button system:** create `src/styles/buttons.css` imported after `global.css`; remove the old pill/outline/nav-toggle/search-placeholder rules from `global.css`. A new base layer avoids the old `background` shorthand resetting the Focus Marks scan-bar `background-size`. Focus Marks is the default: square plate, four gradient corner marks, scan bar, CSS-only trailing arrow; no starting dot/pip. Direction overrides live in `src/styles/button-directions.css` scoped to `html[data-button-style="..."]`.
+2. **Button system:** create `src/styles/buttons.css` imported after `global.css`; remove the old pill/outline/nav-toggle/search-placeholder rules from `global.css`. A new base layer avoids the old `background` shorthand resetting the Focus Marks scan-bar `background-size`. Focus Marks is the default: square plate, four gradient corner marks, scan bar, CSS-only trailing arrow; no starting dot/pip. Direction overrides live in `src/styles/ui-dev.css` scoped to `html[data-button-style="..."]`.
 3. **Direction contract:** `signal-pill` = Pick A, `focus-marks` = Final direction, `hover-rule` = Last. `focus-marks` remains the default when no setting exists. The Last direction uses 8px corners, no marks, and a 3px `#187a45` rule that sweeps left-to-right on hover/focus.
-4. **Hidden dev mode:** `?dev=buttons` (also `?dev=1`, `?dev=true`, `#dev`) enables it; `?dev=0|off|false` exits; `?style=...` preselects. `Alt+Shift+B` toggles the panel once enabled. Nothing links to it. State lives in localStorage `ia-button-dev`, `ia-button-direction`, `ia-button-dev-panel`. Close keeps the preview; Exit clears dev keys and restores the live/local default.
+4. **Hidden UI dev mode (button + logo):** `?dev=buttons` (also `?dev=1`, `?dev=true`, `#dev`) enables it; `?dev=0|off|false` exits; `?style=...` preselects. `Alt+Shift+B` toggles the panel once enabled. Nothing links to it. State lives in localStorage `ia-ui-dev`, `ia-button-direction`, `ia-ui-dev-panel`. Close keeps the preview; Exit clears dev keys and restores the live/local default.
 5. **Live default for everyone:** store `button_style` in D1 `site_settings`; `functions/api/site/button-style.js` exposes public `GET` and protected `POST` (`Authorization: Bearer <BUTTON_DEV_KEY>`; 503 if the Pages secret is unset, 401 wrong key, 400 invalid style). `functions/_middleware.js` injects `data-button-style` into the HTML `<html>` start tag and marks HTML `Cache-Control: no-store`. The table is in `db/schema.sql` and is auto-created on first write.
 6. **Localhost default:** local/private hostnames read/write `ia-button-local-default` in localStorage and never call the publish API or ask for a key, because Pages secrets are not available to `astro dev`. The panel labels this "Local default" and says no network request is made. This is per-browser, persists across reloads, and is restored by Exit dev mode.
 7. **Panel confirmation:** production publishing is a two-step inline confirm: select direction, choose "Set as default for everyone", enter `BUTTON_DEV_KEY`, then "Confirm live default". The key is only used for that POST and is not persisted. The panel shows the current live style from `/api/site/button-style`.

@@ -4,7 +4,3 @@ RESEND_API_KEY=re_your_api_key_here
 NOTIFY_EMAIL=powell.anthony.e+ialabs@gmail.com
 FROM_EMAIL=IA LABS <onboarding@resend.dev>
 IP_HASH_SALT=replace-with-a-long-random-string
-
-# Owner key for publishing the live button default from the hidden dev panel.
-# Also add it as a Cloudflare Pages secret: wrangler pages secret put BUTTON_DEV_KEY --project-name=ialabs-site
-BUTTON_DEV_KEY=

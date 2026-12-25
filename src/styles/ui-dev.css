@@ -198,11 +198,11 @@ html[data-button-style="signal-pill"] .search-placeholder:is(:hover, :focus-visi
 
 /* ---------- Developer panel ---------- */
 
-.btn-dev[hidden] {
+.ui-dev[hidden] {
   display: none !important;
 }
 
-.btn-dev {
+.ui-dev {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
@@ -219,14 +219,14 @@ html[data-button-style="signal-pill"] .search-placeholder:is(:hover, :focus-visi
   line-height: 1.35;
 }
 
-.btn-dev__head {
+.ui-dev__head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.btn-dev__eyebrow {
+.ui-dev__eyebrow {
   display: block;
   margin-bottom: 0.125rem;
   color: #2ecc71;
@@ -236,14 +236,14 @@ html[data-button-style="signal-pill"] .search-placeholder:is(:hover, :focus-visi
   text-transform: uppercase;
 }
 
-.btn-dev__title {
+.ui-dev__title {
   display: block;
   font-family: var(--font-head);
   font-size: 1.125rem;
   font-weight: 700;
 }
 
-.btn-dev__close {
+.ui-dev__close {
   display: grid;
   place-items: center;
   width: 32px;
@@ -259,18 +259,18 @@ html[data-button-style="signal-pill"] .search-placeholder:is(:hover, :focus-visi
   cursor: pointer;
 }
 
-.btn-dev__close:hover {
+.ui-dev__close:hover {
   background: rgba(255, 255, 255, 0.08);
 }
 
 
-.btn-dev__options {
+.ui-dev__options {
   display: grid;
   gap: 0.5rem;
   margin-top: 0.875rem;
 }
 
-.btn-dev__option {
+.ui-dev__option {
   display: flex;
   align-items: flex-start;
   gap: 0.625rem;
@@ -281,44 +281,44 @@ html[data-button-style="signal-pill"] .search-placeholder:is(:hover, :focus-visi
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
-.btn-dev__option:hover {
+.ui-dev__option:hover {
   border-color: rgba(255, 255, 255, 0.36);
 }
 
-.btn-dev__option:has(input:checked) {
+.ui-dev__option:has(input:checked) {
   border-color: #2ecc71;
   background: rgba(46, 204, 113, 0.12);
 }
 
-.btn-dev__option:has(input:focus-visible) {
+.ui-dev__option:has(input:focus-visible) {
   outline: 2px solid #2ecc71;
   outline-offset: 2px;
 }
 
-.btn-dev__option input {
+.ui-dev__option input {
   flex: none;
   margin: 0.2rem 0 0;
   accent-color: #2ecc71;
 }
 
-.btn-dev__copy {
+.ui-dev__copy {
   display: block;
 }
 
-.btn-dev__copy strong {
+.ui-dev__copy strong {
   display: block;
   font-size: 0.875rem;
   font-weight: 700;
 }
 
-.btn-dev__copy span {
+.ui-dev__copy span {
   display: block;
   margin-top: 0.125rem;
   color: rgba(255, 255, 255, 0.64);
   font-size: 0.75rem;
 }
 
-.btn-dev__foot {
+.ui-dev__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -330,7 +330,7 @@ html[data-button-style="signal-pill"] .search-placeholder:is(:hover, :focus-visi
   font-size: 0.6875rem;
 }
 
-.btn-dev__exit {
+.ui-dev__exit {
   padding: 0;
   border: 0;
   background: transparent;
@@ -343,12 +343,12 @@ html[data-button-style="signal-pill"] .search-placeholder:is(:hover, :focus-visi
   cursor: pointer;
 }
 
-.btn-dev__exit:hover {
+.ui-dev__exit:hover {
   color: #fff;
 }
 
 @media (max-width: 480px) {
-  .btn-dev {
+  .ui-dev {
     left: 1rem;
     right: 1rem;
     bottom: 1rem;
@@ -357,19 +357,22 @@ html[data-button-style="signal-pill"] .search-placeholder:is(:hover, :focus-visi
 }
 
 
-/* Live default publishing controls */
-.btn-dev {
+/* Panel scrolling and hidden state */
+.ui-dev {
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
 }
 
-.btn-dev [hidden] {
+.ui-dev [hidden] {
   display: none !important;
 }
 
-.btn-dev__live {
+
+/* ---------- Logo preview switcher (dev mode) ---------- */
+
+.ui-dev__section-head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
   margin-top: 0.875rem;
@@ -377,135 +380,118 @@ html[data-button-style="signal-pill"] .search-placeholder:is(:hover, :focus-visi
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.btn-dev__live-label {
+.ui-dev__subtitle {
+  font-family: var(--font-head);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.ui-dev__section-head span {
   color: rgba(255, 255, 255, 0.56);
   font-size: 0.6875rem;
+}
+
+.ui-dev__logos {
+  margin-top: 0.5rem;
+  gap: 0.4rem;
+}
+
+.ui-dev__logo-opt {
+  align-items: center;
+  padding: 0.45rem 0.65rem;
+}
+
+.ui-dev__logo-opt input {
+  margin: 0;
+}
+
+.ui-dev__logo-thumb {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 6px;
+}
+
+.ui-dev__logo-thumb--orig {
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 800;
+}
+
+/* Swapped header lockup */
+.dev-logo-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.dev-logo-lockup img {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: block;
+}
+
+.dev-logo-word {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1;
+}
+
+.dev-logo-word strong {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+.dev-logo-word small {
+  margin-top: 0.18rem;
+  font-size: 0.5625rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
+  color: var(--color-primary-action);
 }
 
-.btn-dev__live-value {
-  color: #2ecc71;
-  font-size: 0.75rem;
-  text-align: right;
+/* Swapped hero lockup (dark background) */
+.hero-logo[hidden] {
+  display: none !important;
 }
 
-.btn-dev__publish {
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.btn-dev__publish-copy {
-  margin: 0 0 0.625rem;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.75rem;
-  line-height: 1.45;
-}
-
-.btn-dev__publish-btn {
+.dev-hero-lockup {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  padding: 0 0.75rem;
-  border: 1px solid #2ecc71;
-  border-radius: 4px;
-  background: #2ecc71;
-  color: #11181f;
-  font: inherit;
-  font-size: 0.75rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  gap: 1rem;
+  margin: 1.5rem auto;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(16, 32, 48, 0.55);
+  backdrop-filter: blur(8px);
 }
 
-.btn-dev__publish-btn:hover {
-  background: #27ae60;
-  border-color: #27ae60;
-}
-
-.btn-dev__publish-btn:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-.btn-dev__publish-btn:focus-visible,
-.btn-dev__cancel:focus-visible,
-.btn-dev__key:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-}
-
-.btn-dev__confirm {
-  margin-top: 0.625rem;
-  padding: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.btn-dev__confirm-copy {
-  margin: 0 0 0.625rem;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.75rem;
-  line-height: 1.45;
-}
-
-.btn-dev__key {
+.dev-hero-lockup img {
+  width: clamp(56px, 8vw, 76px);
+  height: clamp(56px, 8vw, 76px);
+  flex: none;
   display: block;
-  width: 100%;
-  min-height: 38px;
-  padding: 0.45rem 0.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.24);
+}
+
+.dev-hero-lockup .dev-logo-word strong {
+  font-size: clamp(1.9rem, 4.2vw, 2.75rem);
   color: #fff;
-  font: inherit;
-  font-size: 0.8125rem;
 }
 
-.btn-dev__key::placeholder {
-  color: rgba(255, 255, 255, 0.42);
-}
-
-.btn-dev__confirm-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.625rem;
-}
-
-.btn-dev__cancel {
-  min-height: 36px;
-  padding: 0 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 4px;
-  background: transparent;
-  color: #fff;
-  font: inherit;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn-dev__cancel:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.btn-dev__status {
-  margin: 0.5rem 0 0;
-  min-height: 1em;
-  color: rgba(255, 255, 255, 0.64);
-  font-size: 0.75rem;
-  line-height: 1.4;
-}
-
-.btn-dev__status[data-tone="error"] {
-  color: #ff8a8a;
-}
-
-.btn-dev__status[data-tone="success"] {
+.dev-hero-lockup .dev-logo-word small {
+  font-size: clamp(0.68rem, 1.3vw, 0.8rem);
   color: #2ecc71;
 }

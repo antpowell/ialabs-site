@@ -18,6 +18,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm test
+      - run: node --check functions/_middleware.js
+      - run: node --check functions/api/forms/_lib.js
+      - run: node --check 'functions/api/forms/[form].js'
       - run: npm run build
       - uses: cloudflare/wrangler-action@v3
         with:

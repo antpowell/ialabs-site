@@ -20,14 +20,3 @@ CREATE INDEX IF NOT EXISTS idx_submissions_form_created
 
 CREATE INDEX IF NOT EXISTS idx_submissions_form_ip_created
   ON submissions (form, ip_hash, created_at);
-
--- Live site settings editable from the hidden developer panel.
--- The API also creates this table on first write, so a manual migration is optional.
-CREATE TABLE IF NOT EXISTS site_settings (
-  key TEXT PRIMARY KEY,
-  value TEXT NOT NULL,
-  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-INSERT OR IGNORE INTO site_settings (key, value) VALUES ('button_style', 'focus-marks');
-
