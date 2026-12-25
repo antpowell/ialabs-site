@@ -15,9 +15,3 @@ NOTIFY_EMAIL = "powell.anthony.e+ialabs@gmail.com"
 binding = "DB"
 database_name = "ialabs-forms"
 database_id = "3aded858-b696-4145-bb24-2e49330df359"
-
-[observability]
-enabled = true
-
-[observability.traces]
-enabled = true

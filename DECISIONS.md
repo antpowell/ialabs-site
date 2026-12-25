@@ -1,6 +1,6 @@
 # DECISIONS.md
 
-Agent/owner log of judgment calls, per the implementation spec (§0). Newest first.
+Agent/owner log of judgment calls, per the implementation spec (Â§0). Newest first.
 
 ## 2026-12-25 - Static Focus Marks default, preview-only dev mode, forms hardening
 
@@ -12,12 +12,12 @@ Agent/owner log of judgment calls, per the implementation spec (§0). Newest fir
 2. **Preview-only dev mode:** the hidden panel switches button direction and logo previews in localStorage only. Remove live-default status, publish button, confirm/key input, status output, and all publish CSS/JS. Footer states "Preview only - saved in this browser"; Exit restores `focus-marks` and the original logo and clears `ia-ui-dev`, `ia-button-direction`, `ia-ui-dev-panel`, `ia-logo-option`.
 3. **Forms hardening:** require same-origin requests, cap bodies at 32 KB, truncate user-agent to 512 chars, require `IP_HASH_SALT` (503 if unset).
 4. **Headers/CSP:** CSP allows Cloudflare Insights and Buttondown form actions; HSTS and Permissions-Policy added.
-5. **CI:** run unit tests and one `node --check` per function file (`functions/_middleware.js`, `functions/api/forms/_lib.js`, `functions/api/forms/[form].js`) before build; wrangler observability/traces enabled.
+5. **CI:** run unit tests and one `node --check` per function file (`functions/_middleware.js`, `functions/api/forms/_lib.js`, `functions/api/forms/[form].js`) before build; Cloudflare Pages deploy command must be `npx wrangler pages deploy dist --project-name=ialabs-site` (or `npm run deploy`); `wrangler.toml` must not set Pages-unsupported observability fields.
 6. **Courses:** add `/courses/` index linking course entries.
 
 **Verification:** 33 unit checks pass (`node tests/unit/*.mjs`), `node --check` passes for all checked function files, and a static reference sweep confirms no publish-API or dead-selector references remain. Full `npm run build`/browser E2E remains owner-run (sandbox `spawn EPERM`).
 
-## 2026-12-19 — IAVision CTA spacing, Focus Marks buttons, hidden dev mode, live default
+## 2026-12-19 â€” IAVision CTA spacing, Focus Marks buttons, hidden dev mode, live default
 
 **Update 2026-12-25:** decisions 5-8 (D1 live default, publish API, BUTTON_DEV_KEY, panel confirmation) are superseded by the 2026-12-25 entry; the dev panel is now preview-only and the site default is static.
 
@@ -34,15 +34,17 @@ Agent/owner log of judgment calls, per the implementation spec (§0). Newest fir
 7. **Panel confirmation:** production publishing is a two-step inline confirm: select direction, choose "Set as default for everyone", enter `BUTTON_DEV_KEY`, then "Confirm live default". The key is only used for that POST and is not persisted. The panel shows the current live style from `/api/site/button-style`.
 8. **Environment:** `.dev.vars` is gitignored and holds a generated local `BUTTON_DEV_KEY`; `.dev.vars.example` documents the placeholder. The production secret must be set separately with `wrangler pages secret put BUTTON_DEV_KEY --project-name=ialabs-site`. No secret is committed.
 
-**Verification:** Node mock-DOM tests passed for the local default flow and the D1 live-default/API/middleware flow; `node --check`, PostCSS parse, and Astro compiler parse passed; temp test files removed. Full `npm run build`/browser E2E is owner-run because the agent sandbox hits `GenerateContentTypesError` → `spawn EPERM`; the latest source is **not built or deployed**.
+**Verification:** Node mock-DOM tests passed for the local default flow and the D1 live-default/API/middleware flow; `node --check`, PostCSS parse, and Astro compiler parse passed; temp test files removed. Full `npm run build`/browser E2E is owner-run because the agent sandbox hits `GenerateContentTypesError` â†’ `spawn EPERM`; the latest source is **not built or deployed**.
 
 **Status:** source checkpoint commit `022ab4f` (not pushed; `origin/main` is 1 behind). Project-management docs updated in `Option2/PROGRESS.md`, `HANDOFF-PROMPT.md`, `TECHNICAL-LEARNINGS.md`, and this log.
 
-## 2026-12-18 — Variant B Self-Hosted Forms (D1 + Resend)
+## 2026-12-18 â€” Variant B Self-Hosted Forms (D1 + Resend)
 
 **Decision:** build Option 2 Variant B directly instead of routing forms through Formspree or a similar service. Owner confirmed permanent waiver records are required (ADR-03 T1 answer YES on 2026-12-15) and the site will be hosted on Cloudflare (account `aeb6cde3ff5f0ed106886e26a066c5db`). UAT host is `https://ialabshtx.org` until cutover; `ialabsofficial.org` stays on WordPress for now.
 
 **Update 2026-12-18 (UAT checkpoint):** deployed to `https://ialabshtx.org` (D1 `3aded858-b696-4145-bb24-2e49330df359`) and live-verified: invalid POST -> 400 with per-field errors, honeypot -> 200 silent drop, valid POST -> 303 to `/thanks/registration/`, all `/thanks/*` pages 200. Two follow-ups: Cloudflare Pages silently dropped the `Content-Security-Policy` line from `public/_headers` while applying the other headers, so CSP moved to `functions/_middleware.js` (remove the dead line from `_headers`); and the T5 `.md` blog slugs were fixed with `postSlug()` in `src/data/posts.ts` + `[slug].astro`, `iavision/index.astro`, `feed.xml.ts`. Both need the next build+deploy to verify.
+
+**Update 2026-12-25 (deploy fix):** Cloudflare Git builds were running bare `npx wrangler deploy`, which fails on this Pages project (`pages_build_output_dir`). Set the Cloudflare Pages build deploy command to `npm run deploy` (or `npx wrangler pages deploy dist --project-name=ialabs-site`). Removed the Pages-unsupported `[observability]` and `[observability.traces]` fields from `wrangler.toml`. The GitHub Actions deploy workflow was replaced by CI-only because the repo has no `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` secrets; Cloudflare Git integration is the deploy path.
 
 **What was built (T7):**
 
@@ -61,15 +63,15 @@ Agent/owner log of judgment calls, per the implementation spec (§0). Newest fir
 4. The `event` select shows only events dated today or later; when none qualify it renders the spec empty state string.
 5. Builds cannot run inside the agent sandbox (Windows spawn EPERM in Vite/esbuild), so the owner runs `npm run build`. The e2e specs were updated to the self-hosted contract and are executed after deploy.
 
-## 2026-12-16 — Astro 5.x Content Collection Schema Fixes + Course Page Asset Handling
+## 2026-12-16 â€” Astro 5.x Content Collection Schema Fixes + Course Page Asset Handling
 
-**Critical discovery:** Astro 5.x explicitly forbids defining `slug` in content collection schemas. The error message "slug: Required" is misleading — it actually throws `ContentSchemaContainsSlugError` when slug appears in the schema definition. Slugs are auto-generated from filenames and available via `entry.id`.
+**Critical discovery:** Astro 5.x explicitly forbids defining `slug` in content collection schemas. The error message "slug: Required" is misleading â€” it actually throws `ContentSchemaContainsSlugError` when slug appears in the schema definition. Slugs are auto-generated from filenames and available via `entry.id`.
 
 **Changes made:**
 
 1. **Removed slug from posts schema** (`src/content/config.ts`):
    - Deleted `slug: z.string()` from the posts collection schema
-   - Updated all references from `post.data.slug` → `post.id`:
+   - Updated all references from `post.data.slug` â†’ `post.id`:
      - `src/data/posts.ts` (sortPosts tie-breaker)
      - `src/pages/iavision/[slug].astro` (getStaticPaths params + prev/next links)
      - `src/pages/iavision/index.astro` (post card hrefs)
@@ -88,7 +90,7 @@ Agent/owner log of judgment calls, per the implementation spec (§0). Newest fir
 
 4. **Carousel aspect ratio fix** (`src/styles/global.css`):
    - Problem: Home page carousel ("MEET US IN THE FIELD" section) has 16 slides with 3 different aspect ratios (14 at 1.5:1, 1 portrait at 0.67:1, 1 slightly wider at 1.42:1) causing uneven slide heights and empty space
-   - Solution: Applied same pattern as gallery — added `aspect-ratio: 3/2` to `.carousel-slide` container with `overflow: hidden`, changed img from `height: auto` to `height: 100%; object-fit: cover; aspect-ratio: auto`
+   - Solution: Applied same pattern as gallery â€” added `aspect-ratio: 3/2` to `.carousel-slide` container with `overflow: hidden`, changed img from `height: auto` to `height: 100%; object-fit: cover; aspect-ratio: auto`
    - Result: All 16 carousel slides now have uniform 3:2 dimensions with center-crop, consistent height across all slides, zero empty space
 
 5. **Carousel auto-rotation + wrap-around** (`src/scripts/carousel.ts`):
@@ -104,9 +106,9 @@ Agent/owner log of judgment calls, per the implementation spec (§0). Newest fir
 
 **Root cause analysis:** The original T5 work created `src/content/config.ts` but never successfully built because of the slug schema issue. This was exposed when attempting to add the course page and run a full build. The "webp not found" error for the YouTube thumbnail was a separate path resolution issue that only manifested after content collection validation was triggered. Both gallery and carousel had the same underlying problem: CSS that allowed variable heights based on image content, rather than enforcing consistent dimensions.
 
-**Build verification:** ✓ Build succeeds — 17 pages built, all 8 blog posts render correctly, RSS feed generated, Pagefind search index created, course page renders with proper asset handling.
+**Build verification:** âœ“ Build succeeds â€” 17 pages built, all 8 blog posts render correctly, RSS feed generated, Pagefind search index created, course page renders with proper asset handling.
 
-## 2026-12-16 — T5 + T6 complete: blog, RSS, gallery, Lightbox
+## 2026-12-16 â€” T5 + T6 complete: blog, RSS, gallery, Lightbox
 
 - **Q5 (Privacy / Terms links):** the blog sidebar renders Contact (/info/) only;
   Privacy and Terms & Conditions are omitted because no pages exist yet (the current
@@ -118,7 +120,7 @@ Agent/owner log of judgment calls, per the implementation spec (§0). Newest fir
   newer; the chain is complete across all eight posts and only the two ends lack
   a link (expected per the E2E contract).
 - **Gallery alts:** placeholder alt text ("IA LABS STEAM program photo N") until the
-  owner refines them — the media library carried 1/193 alt texts. Owner follow-up
+  owner refines them â€” the media library carried 1/193 alt texts. Owner follow-up
   tracked; grid count 63 (the audit said 65; the live YAML wins, recorded at T2).
 - **Comments:** post pages carry a #comments mount with data-comments-flag="off";
   the provider is deliberately unnamed pending the giscus decision.
@@ -130,114 +132,114 @@ Agent/owner log of judgment calls, per the implementation spec (§0). Newest fir
   Header/Footer keep data-pagefind-ignore; search mounts lazily on first
   interaction (spec 11.1).
 
-## 2026-12-15 — E2E Test Architecture Implemented
+## 2026-12-15 â€” E2E Test Architecture Implemented
 
 **Status:** Complete test suite infrastructure created for T1-T4 (current) and T5-T11 (planned). No source code modified; black-box testing only via Playwright MCP tools.
 
-**New directory structure:** `tests/e2e/` added outside §4 file tree:
-- `README.md` — Execution guide, tier model, tool mapping
-- `helpers.md` — Canonical assertion snippets for all test patterns
-- `specs/` — 8 specification files covering 13 test suites (N, M, H, W, A, P, X, L current; B, S, R, G, F, C, D planned)
-- `results/latest.md` — Pointer to most recent run summary
+**New directory structure:** `tests/e2e/` added outside Â§4 file tree:
+- `README.md` â€” Execution guide, tier model, tool mapping
+- `helpers.md` â€” Canonical assertion snippets for all test patterns
+- `specs/` â€” 8 specification files covering 13 test suites (N, M, H, W, A, P, X, L current; B, S, R, G, F, C, D planned)
+- `results/latest.md` â€” Pointer to most recent run summary
 - `.gitignore` updated to exclude `RUN-*` result files
 
-**Design rationale:** Per TEST-SUITE-DESIGN.md §2.1, this is MCP-driven scripted verification (not a test-runner project) because the dependency allowlist (§2: astro, sitemap; pagefind + sharp dev) forbids adding `@playwright/test`. The agent acts as runner; browser is real Chromium via Playwright MCP tools.
+**Design rationale:** Per TEST-SUITE-DESIGN.md Â§2.1, this is MCP-driven scripted verification (not a test-runner project) because the dependency allowlist (Â§2: astro, sitemap; pagefind + sharp dev) forbids adding `@playwright/test`. The agent acts as runner; browser is real Chromium via Playwright MCP tools.
 
 **Two-tier model:**
-- **Current tier (must pass today):** Suites N, M, H, W, A, P, X (partial), L-01 — validates T1-T4 features already built
-- **Planned tier (discovery mode):** Suites B, S, R, G, F, C, D, L-02…L-04 — pre-written for T5-T11, execute with gate probes that record `GATED(Tn)` when prerequisites absent
+- **Current tier (must pass today):** Suites N, M, H, W, A, P, X (partial), L-01 â€” validates T1-T4 features already built
+- **Planned tier (discovery mode):** Suites B, S, R, G, F, C, D, L-02â€¦L-04 â€” pre-written for T5-T11, execute with gate probes that record `GATED(Tn)` when prerequisites absent
 
 **Key invariants enforced:**
-1. Black-box only — never import from `src/`, never modify source files during test runs
-2. Production build subject — always test `npm run preview` output (dist/), not `astro dev`
-3. Deterministic environment — port 7100, desktop 1280×800 default, mobile 375×800
-4. No external side effects — intercept all Formspree/Buttondown/Square submissions via `page.route()`
-5. Evidence on failure — screenshots + evaluated values for every FAIL/GATED-ANOMALY
-6. Server lifecycle discipline — kill preview at run end, confirm port free
-7. Canonical data read — assertions track repo data files (gallery.yaml=63 images, not spec's stale 65)
+1. Black-box only â€” never import from `src/`, never modify source files during test runs
+2. Production build subject â€” always test `npm run preview` output (dist/), not `astro dev`
+3. Deterministic environment â€” port 7100, desktop 1280Ã—800 default, mobile 375Ã—800
+4. No external side effects â€” intercept all Formspree/Buttondown/Square submissions via `page.route()`
+5. Evidence on failure â€” screenshots + evaluated values for every FAIL/GATED-ANOMALY
+6. Server lifecycle discipline â€” kill preview at run end, confirm port free
+7. Canonical data read â€” assertions track repo data files (gallery.yaml=63 images, not spec's stale 65)
 
-**Coverage traceability:** Every build spec section (§5-§16) maps to specific test IDs in the catalog. See TEST-SUITE-DESIGN.md §7 for complete matrix.
+**Coverage traceability:** Every build spec section (Â§5-Â§16) maps to specific test IDs in the catalog. See TEST-SUITE-DESIGN.md Â§7 for complete matrix.
 
 **Maintenance rules:** When T5/T6/T7/T8 lands, flip matching suites from planned to current, delete gate probes, re-run full suite. New features require new suite design first (design-before-test principle).
 
 **No new dependencies added.** All testing uses existing Playwright MCP tool set available in the agent environment.
 
-## 2026-12-15 — T3 + T4 complete: home page, About, and the T4 shells
+## 2026-12-15 â€” T3 + T4 complete: home page, About, and the T4 shells
 
-**Status:** T3 ✅ and T4 ✅. `npm run build` green, 8 pages. Task-level detail in `PROGRESS.md`.
+**Status:** T3 âœ… and T4 âœ…. `npm run build` green, 8 pages. Task-level detail in `PROGRESS.md`.
 
-**Live-vs-spec deltas (live won for content, per §0/§17 rule):**
-1. **§8.1 item 6 lists 3 accordions; the live "What we do." section has 4.** Live has a
+**Live-vs-spec deltas (live won for content, per Â§0/Â§17 rule):**
+1. **Â§8.1 item 6 lists 3 accordions; the live "What we do." section has 4.** Live has a
    **`Community Outreach`** accordion first (body: "At IA LABS, we're on a mission to transform
-   lives through the power of…"). Included all four — dropping it would be a parity regression
-   (C4). Spec §8.1 should be corrected to four.
-2. **Testimonials heading.** §8.1 item 5 names no heading; the live page's H2 is **"Trusted by
+   lives through the power ofâ€¦"). Included all four â€” dropping it would be a parity regression
+   (C4). Spec Â§8.1 should be corrected to four.
+2. **Testimonials heading.** Â§8.1 item 5 names no heading; the live page's H2 is **"Trusted by
    Families and Communities"**. Used the live heading.
 3. **Two stray characters in live copy were dropped:** "the quality of their equipment rooms **:**"
-   (trailing space-colon) and the CTA paragraph's trailing "**”**" after "doorstep.". Both are
-   typos, not content; §8.1's own text omits them. Owner: say the word and they go back in.
-4. **§8.2 (About) lists no images, but the live page has three image placements.** Reproduced
+   (trailing space-colon) and the CTA paragraph's trailing "**â€**" after "doorstep.". Both are
+   typos, not content; Â§8.1's own text omits them. Owner: say the word and they go back in.
+4. **Â§8.2 (About) lists no images, but the live page has three image placements.** Reproduced
    them: a cover image behind the "About IA Labs" title (`img_6641`), the floated image in "Who We
-   Are" (`Screenshot-2026-01-04…`), and the eight-photo strip that closes the page. All eight
-   strip photos resolve from `gallery.yaml` variants. This is live parity, not a new feature —
-   but it is beyond §8.2's text, so flagging it.
-5. **§8.2 item 5 says "same three stats as Home"** — used `stats.yaml` verbatim. Live's About page
-   appends qualifiers ("…through our programs", "…across Houston communities", "…in every
+   Are" (`Screenshot-2026-01-04â€¦`), and the eight-photo strip that closes the page. All eight
+   strip photos resolve from `gallery.yaml` variants. This is live parity, not a new feature â€”
+   but it is beyond Â§8.2's text, so flagging it.
+5. **Â§8.2 item 5 says "same three stats as Home"** â€” used `stats.yaml` verbatim. Live's About page
+   appends qualifiers ("â€¦through our programs", "â€¦across Houston communities", "â€¦in every
    workshop"). Left them out per the spec; add them to `stats.yaml` if wanted.
 
-**Spec deviations (spec wins for structure, deviations logged per §0):**
-6. **Green H2s use `--color-primary-action` (#187a45), not `--color-primary` (#2ecc71).** §8.1
-   items 2/4/6 say "H2, green", but §5 forbids `--color-primary` as text on white and §16.4
+**Spec deviations (spec wins for structure, deviations logged per Â§0):**
+6. **Green H2s use `--color-primary-action` (#187a45), not `--color-primary` (#2ecc71).** Â§8.1
+   items 2/4/6 say "H2, green", but Â§5 forbids `--color-primary` as text on white and Â§16.4
    requires AA. The action token is 5.4:1 on white and reads as the same brand green. Measured
    contrast on every CTA afterwards: 5.37 / 8.51 / 14.44:1.
-7. **Plain `<img srcset>` instead of `<Image />` for gallery/carousel/hero.** §4's path note
-   prefers `astro:assets`' `<Image />`, but §8.5 pins the exact `img` markup with a 400/800/1200w
-   srcset and §13.2/§16 impose a hard total-WebP budget. T2 already produced those exact variants;
+7. **Plain `<img srcset>` instead of `<Image />` for gallery/carousel/hero.** Â§4's path note
+   prefers `astro:assets`' `<Image />`, but Â§8.5 pins the exact `img` markup with a 400/800/1200w
+   srcset and Â§13.2/Â§16 impose a hard total-WebP budget. T2 already produced those exact variants;
    re-encoding through `<Image />` would regenerate them and risk the budget. Built the srcset from
    the shipped variants instead. Deployed WebP after T3/T4: **5.45 MB** (posts/misc land in T5/T6,
-   projected ~7.7 MB ≤ 8 MB).
+   projected ~7.7 MB â‰¤ 8 MB).
 8. **Bridge-card icons are CSS backgrounds on a `<span aria-hidden>`, not `<img>`.** They are
-   decorative 40×40 glyphs; a background needs no alt and §16 requires a *non-empty* alt on every
+   decorative 40Ã—40 glyphs; a background needs no alt and Â§16 requires a *non-empty* alt on every
    `<img>`, so this satisfies both rules without adding screen-reader noise.
 9. **`info.astro` H1 stayed "Information".** The live page's title/H1 is "Register" (a WordPress
    page-title artifact); the nav label is INFORMATION. Kept H1 = "Information" per the spec's own
-   naming of the page, while the `<title>` remains the spec-mandated `Register – IA LABS`.
+   naming of the page, while the `<title>` remains the spec-mandated `Register â€“ IA LABS`.
 
 **Implementation notes:**
-10. **New file `src/data/images.ts`** (§4 requires a DECISIONS entry for files not in the tree
+10. **New file `src/data/images.ts`** (Â§4 requires a DECISIONS entry for files not in the tree
     list). Holds the `import.meta.glob` variant maps + `imageSet()`/`galleryImage()` so pages and
     the carousel build srcsets from one place. T6 (gallery) will reuse it.
 11. **`stats.yaml` reshaped to nested `value`/`label` pairs**, and display order moved into
-    `load.ts` as `statList` — the minimal parser has no list syntax. `stats` is now
+    `load.ts` as `statList` â€” the minimal parser has no list syntax. `stats` is now
     `Record<string, Stat>` instead of a flat string map.
 12. **Parser bug fixed: CRLF line endings.** `parseSimpleYaml` split on `'\n'` only, and because
     `.` never matches `\r`, every `key: value` line in a CRLF file was silently dropped (key lines
-    survived, so `gallery.yaml` parsed to 79 empty objects). `gallery.yaml` is 100% CRLF — it is
+    survived, so `gallery.yaml` parsed to 79 empty objects). `gallery.yaml` is 100% CRLF â€” it is
     the first CRLF data file we consume, so this was latent since T1. Now splits on `/\r?\n/`.
     Anyone adding a data file should keep this in mind.
 13. **Global JS consolidated.** T1 shipped two inline scripts (header hamburger in `Header.astro`,
-    year in `Footer.astro`); adding the carousel made 3 per home page, over §16's "≤ 2
+    year in `Footer.astro`); adding the carousel made 3 per home page, over Â§16's "â‰¤ 2
     scripts/page". Both micro-behaviors moved into one module in `BaseLayout.astro`. Now: 2 on
     Home (base + carousel), 1 on every other page.
 14. **Secondary buttons on navy were unreadable** (dark-green text on navy). `.hero .btn-outline`
-    /`.band-navy .btn-outline` now force white text/border *and* `background: transparent` —
+    /`.band-navy .btn-outline` now force white text/border *and* `background: transparent` â€”
     `.band-navy .btn` sets a filled #2ecc71 background that otherwise wins on the outline button
-    (white on #2ecc71 ≈ 1.9:1, fails AA).
+    (white on #2ecc71 â‰ˆ 1.9:1, fails AA).
 
-## 2026-12-15 — ADR-03 T1 ANSWERED (YES); repo moved; SQLite-vs-Postgres opened
+## 2026-12-15 â€” ADR-03 T1 ANSWERED (YES); repo moved; SQLite-vs-Postgres opened
 
-**ADR-03 trigger T1 — answered: YES.** Owner statement: *"we will want to keep the waivers."*
-The org needs permanent, queryable waiver/registration records. Per spec §17 this was the one
+**ADR-03 trigger T1 â€” answered: YES.** Owner statement: *"we will want to keep the waivers."*
+The org needs permanent, queryable waiver/registration records. Per spec Â§17 this was the one
 blocking question before extraction; extraction (T2) already completed under the old assumption
 that it was record-agnostic, so no T2 rework is required.
 
-**Consequences (spec §A.1):** a confirmed trigger activates Appendix A (Variant B: Go + htmx,
-SQLite, self-hosted). **Two follow-on decisions are OPEN — do not assume either:**
+**Consequences (spec Â§A.1):** a confirmed trigger activates Appendix A (Variant B: Go + htmx,
+SQLite, self-hosted). **Two follow-on decisions are OPEN â€” do not assume either:**
 1. **Sequencing:** (a) finish Variant A (Astro/Cloudflare Pages) and go live, then migrate, or
    (b) build Variant B directly and skip Variant A provisioning. T3/T4/T5/T6 are identical across
    both variants; T6.5/T7 are Variant-A-specific and are therefore held. Interim exposure under
    (a): Formspree's free-tier archive is 30 days, so waiver submissions during the Variant A
-   period live only in the org inbox (§10.3) — that inbox becomes the system of record until
+   period live only in the org inbox (Â§10.3) â€” that inbox becomes the system of record until
    Variant B or the quarterly export habit exists.
 2. **Database:** spec A.2/A.6 pin SQLite + Litestream as normative. Owner asked whether PostgreSQL
    is viable instead. Analysis delivered 2026-12-15 (see below); **no change decided yet.** If
@@ -247,85 +249,85 @@ SQLite, self-hosted). **Two follow-on decisions are OPEN — do not assume eithe
 **Repo location changed.** The two project folders were consolidated; all absolute paths in
 `HANDOFF-PROMPT.md`, `PROGRESS.md`, and this repo's docs were refreshed to:
 - project repo `C:\Engineering\ai_sites\ia_labs_platform_move+redesign\ialabs-site\`
-- docs `…\ia_labs_platform_move+redesign\iaLabs\ia-labs-rebuild-docs\Option2\`
-(previous paths pointed at `C:\Engineering\ai_sites\…` and no longer resolve.)
+- docs `â€¦\ia_labs_platform_move+redesign\iaLabs\ia-labs-rebuild-docs\Option2\`
+(previous paths pointed at `C:\Engineering\ai_sites\â€¦` and no longer resolve.)
 
-## 2026-11-14 — T2 extraction: deltas, judgment calls, follow-ups
+## 2026-11-14 â€” T2 extraction: deltas, judgment calls, follow-ups
 
 Owner green-lit T2 with the ADR-03 T1 question still open (it only affects T7 form wiring and
-T12 archive scope — extraction itself is record-agnostic). **The question remains open.**
+T12 archive scope â€” extraction itself is record-agnostic). **The question remains open.**
 
-**Drift vs. the 2026-08-04 audit (live wins for content, per §3):**
-- Gallery page has **63 unique images, not 65** (3 Jetpack slideshows: 26+20+17). T2's "≥ 65"
+**Drift vs. the 2026-08-04 audit (live wins for content, per Â§3):**
+- Gallery page has **63 unique images, not 65** (3 Jetpack slideshows: 26+20+17). T2's "â‰¥ 65"
   acceptance is met against live reality; flagged to owner.
 - Homepage is **not exposed in the REST pages list**; pulled as live HTML
   (`originals/homepage.html`, 194 KB, hero copy confirmed present).
 - Homepage hero is a **video cover block** (`RPReplay_Final1767037786.mov`, navy `#1a2b3c` 70%
-  dim overlay — matches `--color-navy`), not a photo. §8.1 assumed `hero.jpg`. Decision: static
-  frame extracted at 40% duration → `src/assets/img/hero.webp` (960×444, 29 KB — meets the
-  ≤250 KB hero budget; a sharper owner-supplied photo can replace it anytime).
+  dim overlay â€” matches `--color-navy`), not a photo. Â§8.1 assumed `hero.jpg`. Decision: static
+  frame extracted at 40% duration â†’ `src/assets/img/hero.webp` (960Ã—444, 29 KB â€” meets the
+  â‰¤250 KB hero budget; a sharper owner-supplied photo can replace it anytime).
 - Media API header says 205 items but only **193 are anonymously accessible** (consistent across
-  page sizes; 12 are not public — they can't be referenced by public pages). All 193 originals
+  page sizes; 12 are not public â€” they can't be referenced by public pages). All 193 originals
   archived under `originals/uploads/YYYY/MM/`.
-- Second video (`Screen-Recording-2025-12-29….mov`) is **referenced nowhere** — not migrated.
+- Second video (`Screen-Recording-2025-12-29â€¦.mov`) is **referenced nowhere** â€” not migrated.
 
-**Embeds (§13.1 step 4):** 2 YouTube iframes (post `ia-labs-popsicle-fan-project-2025`, course
-intro) → replaced with thumbnail facades + outbound links (thumbnails downloaded, WebP'd).
-Hero `.mov` → static frame above. No `frame-src` CSP change needed for YouTube.
+**Embeds (Â§13.1 step 4):** 2 YouTube iframes (post `ia-labs-popsicle-fan-project-2025`, course
+intro) â†’ replaced with thumbnail facades + outbound links (thumbnails downloaded, WebP'd).
+Hero `.mov` â†’ static frame above. No `frame-src` CSP change needed for YouTube.
 
-**Course (§9.2 verification):** no lesson post type in REST (`lessons`, `tutor_lesson` → 404);
-course page has no lesson links. Lesson bodies **do not exist** — curriculum is the outline in
+**Course (Â§9.2 verification):** no lesson post type in REST (`lessons`, `tutor_lesson` â†’ 404);
+course page has no lesson links. Lesson bodies **do not exist** â€” curriculum is the outline in
 the course description: 4 zones, 8 lessons, 4 quizzes (inventory:
 `originals/manifest/lesson-inventory.json`). T8 will build lesson pages from outline notes;
 owner should supply real lesson content if more is wanted.
 
-**Optimization:** gallery 63×3 widths (q65/62/60), carousel deduped — 14 of 16 slides reuse
+**Optimization:** gallery 63Ã—3 widths (q65/62/60), carousel deduped â€” 14 of 16 slides reuse
 gallery variants, 2 carousel-only (q72/76/76); post images single 1200w q72 (heroes get srcset
-from `astro:assets` at render); page misc q80. **Total WebP 7.66 MB ≤ 8 MB budget**; hero 29 KB
-≤ 250 KB. Quality settings recorded here in case re-tuning is needed.
+from `astro:assets` at render); page misc q80. **Total WebP 7.66 MB â‰¤ 8 MB budget**; hero 29 KB
+â‰¤ 250 KB. Quality settings recorded here in case re-tuning is needed.
 `gallery.yaml`: 63 ordered images + 16 ordered carousel picks (dir = gallery|carousel).
 
 **Follow-ups for owner:** (1) all 63 gallery alts are auto-generated placeholders
-("IA LABS STEAM program photo N") — media library had alt text on 1/193 items; refine in
+("IA LABS STEAM program photo N") â€” media library had alt text on 1/193 items; refine in
 `src/data/gallery.yaml`. (2) Post excerpts are derived from first paragraphs. (3) Homepage
-carousel slide 1 is a screenshot graphic, not a photo — kept as-is per live.
+carousel slide 1 is a screenshot graphic, not a photo â€” kept as-is per live.
 
 **Parser:** `src/data/load.ts` extended to arbitrary map nesting for `gallery.yaml`
 (no new dependencies).
 
 **Fonts:** Albert Sans ships from Google Fonts as a **single variable woff2** (both weight
 blocks serve the identical file), so `public/assets/fonts/` holds one
-`albert-sans.woff2` (32 KB) with `@font-face font-weight: 100 900` — deviation from §5's
+`albert-sans.woff2` (32 KB) with `@font-face font-weight: 100 900` â€” deviation from Â§5's
 "two .woff2 files" note, same self-hosted outcome. This closes the T1 font gap.
 
-## 2026-11-13 — Variant selection: build Variant A now, Variant B after go-live
+## 2026-11-13 â€” Variant selection: build Variant A now, Variant B after go-live
 
 Owner decision: build the default static stack (Astro + Cloudflare Pages) first and go live,
 then migrate to Variant B (Go + htmx, self-hosted on the owner's own hardware behind Cloudflare
 Tunnel) as a post-go-live learning project. This expresses ADR-03 trigger **T3** ("maintainer
-prefers owning one small Go server") as an *intention*, not an activation — Variant B activates
+prefers owning one small Go server") as an *intention*, not an activation â€” Variant B activates
 when the owner confirms the trigger in writing here after go-live. Reversibility per Appendix A.1:
 content, markup, and data files carry over.
 
-## 2026-11-13 — OPEN (blocking before T2): ADR-03 trigger T1 unanswered
+## 2026-11-13 â€” OPEN (blocking before T2): ADR-03 trigger T1 unanswered
 
-Per spec §17: does the org need permanent, queryable waiver/registration records (insurance,
+Per spec Â§17: does the org need permanent, queryable waiver/registration records (insurance,
 grant audits)? Must be answered in writing here before extraction (T2) begins. Owner has not
 answered yet.
 
-## 2026-11-13 — T1 scaffold judgment calls
+## 2026-11-13 â€” T1 scaffold judgment calls
 
-- **Fonts:** `public/assets/fonts/` created per spec §5 (self-hosted Albert Sans). The two
+- **Fonts:** `public/assets/fonts/` created per spec Â§5 (self-hosted Albert Sans). The two
   `.woff2` files still need to be downloaded and placed there; until then the fallback stack
-  (system-ui etc.) renders, which §5 permits.
+  (system-ui etc.) renders, which Â§5 permits.
 - **Logo:** Header uses a text lockup placeholder; the real atom logo is extracted from the
-  current site at T2 (§6.1).
+  current site at T2 (Â§6.1).
 - **Stub pages:** `about`, `info`, `photo-gallery`, `liability-waiver`, `resources`,
   `iavision/index` ship as routing stubs so T1's acceptance ("nav links route") can pass;
-  content lands in T3/T4/T5/T7. Spec-mandated titles are already set (`Register – IA LABS`,
-  `LIABILITY WAIVER`, `IAVision – IA LABS`).
+  content lands in T3/T4/T5/T7. Spec-mandated titles are already set (`Register â€“ IA LABS`,
+  `LIABILITY WAIVER`, `IAVision â€“ IA LABS`).
 - **site.yaml loading:** components read `src/data/site.yaml` via a small build-time parser
   (`src/data/load.ts`, `?raw` import) to keep the YAML file canonical without adding a
-  dependency beyond the §2 allowlist. Replace with a content-collections loader in T5 if preferred.
+  dependency beyond the Â§2 allowlist. Replace with a content-collections loader in T5 if preferred.
 - **Hamburger JS:** inlined as a module script in `Header.astro` (spec's `src/scripts/` list
   covers carousel/lightbox/forms/course-progress only).

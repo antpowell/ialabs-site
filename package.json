@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
-    "test": "node tests/unit/forms-unit.mjs && node tests/unit/forms-handler-unit.mjs && node tests/unit/helpers-unit.mjs"
+    "test": "node tests/unit/forms-unit.mjs && node tests/unit/forms-handler-unit.mjs && node tests/unit/helpers-unit.mjs",
+    "deploy": "npx wrangler pages deploy dist --project-name=ialabs-site"
   },
   "dependencies": {
     "astro": "^5.0.0",
